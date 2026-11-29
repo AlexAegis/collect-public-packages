@@ -1,4 +1,4 @@
-# TODO: Reenable managedbyautotool
+# Unmanaged until @alexaegis/autotool-plugin-prettier fixes relative slash patterns under .config/
 # This file is used when formatting the workspace itself
 
 packages
@@ -16,9 +16,11 @@ yarn.lock
 
 # build artifacts
 dist
-public/build
+**/public/build
+**/public/index.js
 .svelte-kit
 typedoc
+**/.vitepress/cache
 
 # test artifacts
 coverage
@@ -41,9 +43,3 @@ target
 .cache
 .benchmark
 CHANGELOG.md
-
-# TODO: For ignorefiles a syntax like this could retain customizability without turning off autoupdates
-# CUSTOM-BEGIN
-# This is the runtime bundle for this action, no need to format it
-index.js
-# CUSTOM-END

@@ -14,12 +14,13 @@ runs:
 inputs:
   registry:
     description: |
-      What npm registry to check published versions against
-      (Default: undefined, it is left to npm to decide)
+      HTTP or HTTPS npm registry URL to check published versions against
+      (Default: empty, uses npm's configured registry)
 outputs:
   public_packages:
     description: |
-      An array of objects describing every public package
+      JSON-encoded array (parse with fromJSON(...)) of objects describing every
+      checked public package. Remains unset when empty.
       {
         package_name: string; // Example: @foo/bar
         package_version: string;
@@ -30,7 +31,8 @@ outputs:
       }
   already_published_packages:
     description: |
-      A pre-filtered array of objects describing every public package that is already published
+      JSON-encoded array (parse with fromJSON(...)) of objects describing every
+      public package that is already published. Remains unset when empty.
       {
         package_name: string; // Example: @foo/bar
         package_version: string;
@@ -41,7 +43,8 @@ outputs:
       }
   non_published_packages:
     description: |
-      A pre-filtered array of objects describing every public package that is not yet published
+      JSON-encoded array (parse with fromJSON(...)) of objects describing every
+      public package that is not yet published. Remains unset when empty.
       {
         package_name: string; // Example: @foo/bar
         package_version: string;
@@ -52,10 +55,15 @@ outputs:
       }
   public_package_names:
     description: |
-      An array of the names of every public package
+      JSON-encoded array of strings (parse with fromJSON(...)) containing the
+      names of every public package. Remains unset when empty.
   already_published_package_names:
     description: |
-      An array of the names of every public package that is already published
+      JSON-encoded array of strings (parse with fromJSON(...)) containing the
+      names of every public package that is already published. Remains unset when
+      empty.
   non_published_package_names:
     description: |
-      An array of the names of every public package that is not yet published
+      JSON-encoded array of strings (parse with fromJSON(...)) containing the
+      names of every public package that is not yet published. Remains unset when
+      empty.
