@@ -1,10 +1,33 @@
-import { endGroup, error, getInput, info, setFailed, setOutput, startGroup } from '@actions/core';
-import { exec } from '@actions/exec';
+import {
+	endGroup,
+	error,
+	getInput,
+	info,
+	setFailed,
+	setOutput,
+	setSecret,
+	startGroup,
+} from '@actions/core';
+import { getExecOutput } from '@actions/exec';
 import {
 	collectWorkspacePackages,
 	getPackageJsonTemplateVariables,
 	type WorkspacePackage,
 } from '@alexaegis/workspace-tools';
+import {
+	formatRejectionReason,
+	interpretNpmViewOutput,
+	mapSettledWithConcurrency,
+	MAX_CONCURRENT_REGISTRY_CHECKS,
+} from './registry.js';
+import {
+	isValidPackageName,
+	isValidPackageVersion,
+	redactRegistryCredentials,
+	sanitizeForLog,
+	validateRegistry,
+	type ValidatedRegistry,
+} from './validation.js';
 
 interface PackageIsPublishedResult {
 	packageName: string;
@@ -12,13 +35,17 @@ interface PackageIsPublishedResult {
 	packageNameOnlyOrg: string;
 	packageVersion: string;
 	packagePathFromRootPackage: string;
-	isPublished: boolean | undefined;
+	isPublished: boolean;
 }
 
 interface PackageIsPublishedRejectionResult {
 	workspacePackage: WorkspacePackage;
 	message: string;
 }
+
+type NamedWorkspacePackage = WorkspacePackage & {
+	packageJson: WorkspacePackage['packageJson'] & { name: string };
+};
 
 class PackageCheckError extends Error implements PackageIsPublishedRejectionResult {
 	workspacePackage: WorkspacePackage;
@@ -29,43 +56,110 @@ class PackageCheckError extends Error implements PackageIsPublishedRejectionResu
 	}
 }
 
-export const getPackageMetadata = async (
+const isNamedWorkspacePackage = (pkg: WorkspacePackage): pkg is NamedWorkspacePackage => {
+	const name: unknown = pkg.packageJson.name;
+	return typeof name === 'string' && name.length > 0;
+};
+
+const logGroupLines = (title: string, lines: readonly string[]): void => {
+	startGroup(title);
+	try {
+		for (const line of lines) {
+			info(line);
+		}
+	} finally {
+		endGroup();
+	}
+};
+
+const checkPackageMetadata = async (
 	workspacePackage: WorkspacePackage,
-	registry: string,
+	validatedRegistry: ValidatedRegistry,
 ): Promise<PackageIsPublishedResult> => {
-	let registryArgument = '';
-	if (registry) {
-		registryArgument = ` --registry ${registry}`;
+	const rawName: unknown = workspacePackage.packageJson.name;
+	const rawVersion: unknown = workspacePackage.packageJson.version;
+	const safePackagePath = sanitizeForLog(workspacePackage.packagePath);
+
+	const hasMissingName = rawName === undefined || rawName === '';
+	const hasMissingVersion = rawVersion === undefined || rawVersion === '';
+
+	if (hasMissingName && hasMissingVersion) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `both name and version fields are empty in package.json at ${safePackagePath}`,
+		});
+	}
+	if (hasMissingName) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `name field is empty in package.json at ${safePackagePath}`,
+		});
+	}
+	if (typeof rawName !== 'string') {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `name field must be a string in package.json at ${safePackagePath}`,
+		});
+	}
+	if (hasMissingVersion) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `version field is empty in package.json at ${safePackagePath}`,
+		});
+	}
+	if (typeof rawVersion !== 'string') {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `version field must be a string in package.json at ${safePackagePath}`,
+		});
 	}
 
-	const packageName = workspacePackage.packageJson.name;
-	const packageVersion = workspacePackage.packageJson.version;
+	const packageName = rawName;
+	const packageVersion = rawVersion;
 
-	if (!packageName && !packageVersion) {
+	if (!isValidPackageName(packageName)) {
 		throw new PackageCheckError({
 			workspacePackage,
-			message: `both name and version fields are empty in package.json at ${workspacePackage.packagePath}`,
-		} as PackageIsPublishedRejectionResult);
-	} else if (!packageName) {
+			message: `invalid package name in package.json at ${safePackagePath}`,
+		});
+	}
+	if (!isValidPackageVersion(packageVersion)) {
 		throw new PackageCheckError({
 			workspacePackage,
-			message: `name field is empty in package.json at ${workspacePackage.packagePath}`,
-		} as PackageIsPublishedRejectionResult);
-	} else if (!packageVersion) {
-		throw new PackageCheckError({
-			workspacePackage,
-			message: `version field is empty in package.json at ${workspacePackage.packagePath}`,
-		} as PackageIsPublishedRejectionResult);
+			message: `invalid package version in package.json at ${safePackagePath}`,
+		});
 	}
 
 	const variables = getPackageJsonTemplateVariables(workspacePackage.packageJson);
+	const args = [
+		'view',
+		...(validatedRegistry.raw ? ['--registry', validatedRegistry.raw] : []),
+		'--json',
+		'--',
+		`${packageName}@${packageVersion}`,
+	];
 
-	let code: number;
-
+	let output: Awaited<ReturnType<typeof getExecOutput>>;
 	try {
-		code = await exec(`npm view ${packageName}@${packageVersion}${registryArgument}`);
-	} catch {
-		code = 1;
+		output = await getExecOutput('npm', args, {
+			ignoreReturnCode: true,
+			silent: true,
+		});
+	} catch (error_) {
+		const rawReason = formatRejectionReason(error_);
+		const safeReason = sanitizeForLog(redactRegistryCredentials(rawReason, validatedRegistry));
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `failed to run npm view for ${sanitizeForLog(packageName)}@${sanitizeForLog(packageVersion)}: ${safeReason}`,
+		});
+	}
+
+	const interpreted = interpretNpmViewOutput(output, validatedRegistry);
+	if ('errorDetail' in interpreted) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `npm view failed for ${sanitizeForLog(packageName)}@${sanitizeForLog(packageVersion)}: ${interpreted.errorDetail}`,
+		});
 	}
 
 	return {
@@ -74,8 +168,29 @@ export const getPackageMetadata = async (
 		packageNameOnlyOrg: variables.packageOrg,
 		packageNameWithoutOrg: variables.packageNameWithoutOrg,
 		packagePathFromRootPackage: workspacePackage.packagePathFromRootPackage,
-		isPublished: code === 0,
+		isPublished: interpreted.isPublished,
 	};
+};
+
+export const getPackageMetadata = async (
+	workspacePackage: WorkspacePackage,
+	registry: string,
+): Promise<PackageIsPublishedResult> => {
+	let validatedRegistry: ValidatedRegistry;
+	try {
+		validatedRegistry = validateRegistry(registry);
+	} catch (error_) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: formatRejectionReason(error_),
+		});
+	}
+
+	for (const secret of validatedRegistry.secrets) {
+		setSecret(secret);
+	}
+
+	return checkPackageMetadata(workspacePackage, validatedRegistry);
 };
 
 const changeShallowCasingFromCamelToSnake = (o: PackageIsPublishedResult) => {
@@ -91,36 +206,62 @@ const changeShallowCasingFromCamelToSnake = (o: PackageIsPublishedResult) => {
 
 void (async () => {
 	const registryOption = getInput('registry');
-
-	info('start package collection with the following options:');
-	info(`- registry: ${registryOption}`);
+	let validatedRegistry: ValidatedRegistry | undefined;
 
 	try {
-		let workspacePackages = await collectWorkspacePackages({
+		validatedRegistry = validateRegistry(registryOption);
+		for (const secret of validatedRegistry.secrets) {
+			setSecret(secret);
+		}
+
+		info('start package collection with the following options:');
+		info(`- registry: ${validatedRegistry.display}`);
+
+		const collectedPackages = await collectWorkspacePackages({
 			skipWorkspaceRoot: true, // Will let single package repos through, in monorepos, you don't want to publish the workspace itself
 			packageJsonMatcher: {
 				private: false, // A package is public when its explicitly not private.
 			},
 		});
 
-		workspacePackages = workspacePackages.filter((pkg) => !!pkg.packageJson.name);
+		const workspacePackages = collectedPackages.filter((pkg) => isNamedWorkspacePackage(pkg));
+		const activeRegistry = validatedRegistry;
 
+		let packagePublishInformation: PromiseSettledResult<PackageIsPublishedResult>[];
 		startGroup('npm output:');
-		const packagePublishInformation = await Promise.allSettled(
-			workspacePackages.map((workspacePackage) =>
-				getPackageMetadata(workspacePackage, registryOption),
-			),
-		);
-		endGroup();
+		try {
+			packagePublishInformation = await mapSettledWithConcurrency(
+				workspacePackages,
+				MAX_CONCURRENT_REGISTRY_CHECKS,
+				(workspacePackage) => checkPackageMetadata(workspacePackage, activeRegistry),
+			);
+			for (const [index, workspacePackage] of workspacePackages.entries()) {
+				const result = packagePublishInformation[index];
+				if (result?.status === 'fulfilled') {
+					info(
+						`- ${sanitizeForLog(result.value.packageName)}@${sanitizeForLog(result.value.packageVersion)}: ${result.value.isPublished ? 'published' : 'not published'}`,
+					);
+				} else {
+					const rawVersion: unknown = workspacePackage.packageJson.version;
+					const safeVersion =
+						typeof rawVersion === 'string' ? sanitizeForLog(rawVersion) : '';
+					const label = `${sanitizeForLog(workspacePackage.packageJson.name)}@${safeVersion}`;
+					info(`- ${label}: check failed`);
+				}
+			}
+		} finally {
+			endGroup();
+		}
 
 		const rejectedChecks = packagePublishInformation.filter(
 			(result): result is PromiseRejectedResult => result.status === 'rejected',
 		);
 
 		if (rejectedChecks.length > 0) {
-			info('failed to view the following package versions in the npm registry');
+			info('failed to check the following packages:');
 			for (const rejection of rejectedChecks) {
-				error((rejection.reason as PackageCheckError).message);
+				const rawReason = formatRejectionReason(rejection.reason);
+				error(sanitizeForLog(redactRegistryCredentials(rawReason, activeRegistry)));
 			}
 		}
 
@@ -135,14 +276,20 @@ void (async () => {
 		const nonPublishedPackages = fulfilledChecks
 			.filter((result) => !result.value.isPublished)
 			.map((result) => result.value);
+		const validNamedPackages = workspacePackages.filter((workspacePackage) =>
+			isValidPackageName(workspacePackage.packageJson.name),
+		);
+
 		if (workspacePackages.length > 0) {
-			startGroup('public_packages found:');
-			for (const publicWorkspacePackage of workspacePackages) {
-				// Already filtered out
-				// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-				info(publicWorkspacePackage.packageJson.name!);
+			if (validNamedPackages.length > 0) {
+				logGroupLines(
+					'public_packages found:',
+					validNamedPackages.map(
+						(publicWorkspacePackage) =>
+							`- ${sanitizeForLog(publicWorkspacePackage.packageJson.name)}`,
+					),
+				);
 			}
-			endGroup();
 			if (fulfilledChecks.length > 0) {
 				setOutput(
 					'public_packages',
@@ -151,17 +298,21 @@ void (async () => {
 					),
 				);
 			}
-			const publicPackageNames = workspacePackages.map(
-				(workspacePackage) => workspacePackage.packageJson.name,
-			);
-			setOutput('public_package_names', publicPackageNames);
+			if (validNamedPackages.length > 0) {
+				setOutput(
+					'public_package_names',
+					validNamedPackages.map((workspacePackage) => workspacePackage.packageJson.name),
+				);
+			}
 
 			if (alreadyPublishedPackages.length > 0) {
-				startGroup('already_published_packages found:');
-				for (const result of alreadyPublishedPackages) {
-					info(`${result.packageName}@${result.packageVersion}`);
-				}
-				endGroup();
+				logGroupLines(
+					'already_published_packages found:',
+					alreadyPublishedPackages.map(
+						(result) =>
+							`- ${sanitizeForLog(result.packageName)}@${sanitizeForLog(result.packageVersion)}`,
+					),
+				);
 				setOutput(
 					'already_published_packages',
 					alreadyPublishedPackages.map((result) =>
@@ -177,11 +328,13 @@ void (async () => {
 			}
 
 			if (nonPublishedPackages.length > 0) {
-				startGroup('non_published_packages found:');
-				for (const result of nonPublishedPackages) {
-					info(`${result.packageName}@${result.packageVersion}`);
-				}
-				endGroup();
+				logGroupLines(
+					'non_published_packages found:',
+					nonPublishedPackages.map(
+						(result) =>
+							`- ${sanitizeForLog(result.packageName)}@${sanitizeForLog(result.packageVersion)}`,
+					),
+				);
 				setOutput(
 					'non_published_packages',
 					nonPublishedPackages.map((result) =>
@@ -200,9 +353,14 @@ void (async () => {
 		}
 	} catch (error_) {
 		if (error_ instanceof Error) {
-			setFailed('error happened while interpreting the workspace: ' + error_.message);
+			const safeMessage = sanitizeForLog(
+				validatedRegistry
+					? redactRegistryCredentials(error_.message, validatedRegistry)
+					: error_.message,
+			);
+			setFailed('error happened while interpreting the workspace: ' + safeMessage);
 		} else {
 			setFailed('unknown error happened while interpreting the workspace!');
 		}
 	}
-})(); // node16 doesn't support top-level await
+})();

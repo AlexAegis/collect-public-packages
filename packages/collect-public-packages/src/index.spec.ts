@@ -1,12 +1,14 @@
+import type { ExecOutput } from '@actions/exec';
 import type { WorkspacePackage } from '@alexaegis/workspace-tools';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const setOutputMock = vi.hoisted(() => vi.fn());
+const setSecretMock = vi.hoisted(() => vi.fn());
 const infoMock = vi.hoisted(() => vi.fn());
 const errorMock = vi.hoisted(() => vi.fn());
 const setFailedMock = vi.hoisted(() => vi.fn());
 const getInputMock = vi.hoisted(() => vi.fn());
-const execMock = vi.hoisted(() => vi.fn());
+const getExecOutputMock = vi.hoisted(() => vi.fn());
 const collectWorkspacePackagesMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@actions/core', () => {
@@ -17,13 +19,14 @@ vi.mock('@actions/core', () => {
 		info: infoMock,
 		setFailed: setFailedMock,
 		setOutput: setOutputMock,
+		setSecret: setSecretMock,
 		startGroup: vi.fn(),
 	};
 });
 
 vi.mock('@actions/exec', () => {
 	return {
-		exec: execMock,
+		getExecOutput: getExecOutputMock,
 	};
 });
 
@@ -34,6 +37,23 @@ vi.mock('@alexaegis/workspace-tools', async (importOriginal) => {
 		collectWorkspacePackages: collectWorkspacePackagesMock,
 	};
 });
+
+const PUBLISHED_OUTPUT: ExecOutput = {
+	exitCode: 0,
+	stdout: JSON.stringify({ name: 'pkg', version: '1.0.0' }),
+	stderr: '',
+};
+
+const NOT_FOUND_JSON_OUTPUT: ExecOutput = {
+	exitCode: 1,
+	stdout: JSON.stringify({
+		error: {
+			code: 'E404',
+			summary: '404 Not Found',
+		},
+	}),
+	stderr: '',
+};
 
 const workspacePackage = (name?: string, version?: string): WorkspacePackage => {
 	const packagePath = `/repo/packages/${name?.split('/').at(-1) ?? 'unnamed'}`;
@@ -50,18 +70,29 @@ const workspacePackage = (name?: string, version?: string): WorkspacePackage => 
 	};
 };
 
+const flushAction = async (): Promise<void> => {
+	await new Promise<void>((resolve) => {
+		setImmediate(resolve);
+	});
+};
+
 const runAction = async (): Promise<void> => {
 	await import('./index.js');
-	await new Promise((resolve) => setTimeout(resolve, 0));
+	await flushAction();
 };
 
 const outputsByName = (): Record<string, unknown> => {
-	return Object.fromEntries(setOutputMock.mock.calls as [string, unknown][]);
+	const outputs: Record<string, unknown> = {};
+	for (const [name, value] of setOutputMock.mock.calls as [string, unknown][]) {
+		expect(outputs).not.toHaveProperty(name);
+		outputs[name] = value;
+	}
+	return outputs;
 };
 
 beforeEach(() => {
 	getInputMock.mockReturnValue('');
-	execMock.mockResolvedValue(0);
+	getExecOutputMock.mockResolvedValue(PUBLISHED_OUTPUT);
 	collectWorkspacePackagesMock.mockResolvedValue([]);
 });
 
@@ -84,17 +115,25 @@ describe('collect-public-packages', () => {
 			workspacePackage('@org/published', '1.0.0'),
 			workspacePackage('unpublished', '2.1.0'),
 		]);
-		execMock.mockImplementation((command: string) =>
-			command === 'npm view @org/published@1.0.0'
-				? Promise.resolve(0)
-				: Promise.reject(new Error(`The process 'npm' failed with exit code 1`)),
+		getExecOutputMock.mockImplementation((_command: string, args: string[]) =>
+			Promise.resolve(
+				args.at(-1) === '@org/published@1.0.0' ? PUBLISHED_OUTPUT : NOT_FOUND_JSON_OUTPUT,
+			),
 		);
 
 		await runAction();
 
 		expect(setFailedMock).not.toHaveBeenCalled();
-		expect(execMock).toHaveBeenCalledWith('npm view @org/published@1.0.0');
-		expect(execMock).toHaveBeenCalledWith('npm view unpublished@2.1.0');
+		expect(getExecOutputMock).toHaveBeenCalledWith(
+			'npm',
+			['view', '--json', '--', '@org/published@1.0.0'],
+			{ ignoreReturnCode: true, silent: true },
+		);
+		expect(getExecOutputMock).toHaveBeenCalledWith(
+			'npm',
+			['view', '--json', '--', 'unpublished@2.1.0'],
+			{ ignoreReturnCode: true, silent: true },
+		);
 		const published = {
 			package_name: '@org/published',
 			package_version: '1.0.0',
@@ -121,15 +160,17 @@ describe('collect-public-packages', () => {
 		});
 	});
 
-	it('should pass the registry input to npm view', async () => {
+	it('should pass the registry input as separate npm arguments', async () => {
 		getInputMock.mockReturnValue('https://registry.example.test');
 		collectWorkspacePackagesMock.mockResolvedValue([workspacePackage('foo', '1.0.0')]);
 
 		await runAction();
 
 		expect(getInputMock).toHaveBeenCalledWith('registry');
-		expect(execMock).toHaveBeenCalledWith(
-			'npm view foo@1.0.0 --registry https://registry.example.test',
+		expect(getExecOutputMock).toHaveBeenCalledWith(
+			'npm',
+			['view', '--registry', 'https://registry.example.test', '--json', '--', 'foo@1.0.0'],
+			{ ignoreReturnCode: true, silent: true },
 		);
 	});
 
@@ -148,16 +189,75 @@ describe('collect-public-packages', () => {
 		expect(infoMock).toHaveBeenCalledWith('no non_published_packages were found!');
 	});
 
-	it('should count a package as not published when npm view throws', async () => {
-		collectWorkspacePackagesMock.mockResolvedValue([workspacePackage('foo', '1.0.0')]);
-		execMock.mockRejectedValue(new Error('npm missing'));
+	it('should treat E404 from JSON or stderr and empty exit-0 stdout as unpublished', async () => {
+		collectWorkspacePackagesMock.mockResolvedValue([
+			workspacePackage('json-404', '1.0.0'),
+			workspacePackage('stderr-404', '1.0.0'),
+			workspacePackage('empty-zero', '1.0.0'),
+		]);
+		getExecOutputMock.mockImplementation((_command: string, args: string[]) => {
+			const spec = args.at(-1);
+			if (spec === 'json-404@1.0.0') {
+				return Promise.resolve(NOT_FOUND_JSON_OUTPUT);
+			}
+			if (spec === 'stderr-404@1.0.0') {
+				return Promise.resolve({
+					exitCode: 1,
+					stdout: '',
+					stderr: 'npm error code E404\nnpm error 404 Not Found',
+				});
+			}
+			return Promise.resolve({ exitCode: 0, stdout: '   \n', stderr: '' });
+		});
 
 		await runAction();
 
 		expect(setFailedMock).not.toHaveBeenCalled();
-		expect(outputsByName()['non_published_package_names']).toEqual(['foo']);
+		expect(errorMock).not.toHaveBeenCalled();
+		expect(outputsByName()['non_published_package_names']).toEqual([
+			'json-404',
+			'stderr-404',
+			'empty-zero',
+		]);
 		expect(outputsByName()).not.toHaveProperty('already_published_packages');
 		expect(infoMock).toHaveBeenCalledWith('no already_published_packages were found!');
+	});
+
+	it('should reject auth, 5xx and spawn errors without classifying packages as unpublished', async () => {
+		collectWorkspacePackagesMock.mockResolvedValue([
+			workspacePackage('auth-fail', '1.0.0'),
+			workspacePackage('server-fail', '1.0.0'),
+			workspacePackage('spawn-fail', '1.0.0'),
+		]);
+		getExecOutputMock.mockImplementation((_command: string, args: string[]) => {
+			const spec = args.at(-1);
+			if (spec === 'auth-fail@1.0.0') {
+				return Promise.resolve({
+					exitCode: 1,
+					stdout: JSON.stringify({ error: { code: 'E401', summary: 'Unauthorized' } }),
+					stderr: 'npm error code E401',
+				});
+			}
+			if (spec === 'server-fail@1.0.0') {
+				return Promise.resolve({
+					exitCode: 1,
+					stdout: '',
+					stderr: 'npm error code E503\nService Unavailable',
+				});
+			}
+			return Promise.reject(Object.assign(new Error('spawn npm ENOENT'), { code: 'ENOENT' }));
+		});
+
+		await runAction();
+
+		expect(setFailedMock).not.toHaveBeenCalled();
+		expect(infoMock).toHaveBeenCalledWith('failed to check the following packages:');
+		expect(errorMock).toHaveBeenCalledWith(expect.stringContaining('E401: Unauthorized'));
+		expect(errorMock).toHaveBeenCalledWith(expect.stringContaining('npm error code E503'));
+		expect(errorMock).toHaveBeenCalledWith(expect.stringContaining('spawn npm ENOENT'));
+		expect(outputsByName()).not.toHaveProperty('non_published_packages');
+		expect(outputsByName()).not.toHaveProperty('non_published_package_names');
+		expect(outputsByName()).not.toHaveProperty('public_packages');
 	});
 
 	it('should skip packages without a name', async () => {
@@ -168,7 +268,7 @@ describe('collect-public-packages', () => {
 
 		await runAction();
 
-		expect(execMock).toHaveBeenCalledTimes(1);
+		expect(getExecOutputMock).toHaveBeenCalledTimes(1);
 		expect(outputsByName()['public_package_names']).toEqual(['foo']);
 	});
 
@@ -237,9 +337,45 @@ describe('getPackageMetadata', () => {
 		['foo', undefined, 'version field is empty'],
 	])('should reject a package with name %s and version %s', async (name, version, message) => {
 		const { getPackageMetadata } = await import('./index.js');
+		await flushAction();
 		await expect(getPackageMetadata(workspacePackage(name, version), '')).rejects.toThrow(
 			message,
 		);
-		expect(execMock).not.toHaveBeenCalled();
+		expect(getExecOutputMock).not.toHaveBeenCalled();
+	});
+
+	it('should reject non-string name and version values when called directly', async () => {
+		const { getPackageMetadata } = await import('./index.js');
+		await flushAction();
+
+		const badNamePkg = workspacePackage('foo', '1.0.0');
+		badNamePkg.packageJson.name = ['a'] as unknown as string;
+		await expect(getPackageMetadata(badNamePkg, '')).rejects.toThrow(
+			'name field must be a string',
+		);
+
+		const badVersionPkg = workspacePackage('foo', '1.0.0');
+		badVersionPkg.packageJson.version = 123 as unknown as string;
+		await expect(getPackageMetadata(badVersionPkg, '')).rejects.toThrow(
+			'version field must be a string',
+		);
+		expect(getExecOutputMock).not.toHaveBeenCalled();
+	});
+
+	it('should validate registry and mask credentials when called directly', async () => {
+		const { getPackageMetadata } = await import('./index.js');
+		await flushAction();
+
+		await expect(
+			getPackageMetadata(workspacePackage('foo', '1.0.0'), 'file:///etc/passwd'),
+		).rejects.toThrow('http or https protocol');
+
+		const result = await getPackageMetadata(
+			workspacePackage('foo', '1.0.0'),
+			'https://user:token@registry.example.test',
+		);
+		expect(result.isPublished).toBe(true);
+		expect(setSecretMock).toHaveBeenCalledWith('token');
+		expect(setSecretMock).toHaveBeenCalledWith('user');
 	});
 });

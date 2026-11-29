@@ -10,6 +10,7 @@ import "node:stream";
 import { promisify } from "node:util";
 import "node:events";
 import { fileURLToPath } from "node:url";
+import { StringDecoder } from "string_decoder";
 import * as child from "child_process";
 import { setTimeout as setTimeout$1 } from "timers";
 import path, { join, normalize, relative } from "node:path";
@@ -12096,7 +12097,7 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var { getEncoding } = require_encoding();
 	var { serializeAMimeType, parseMIMEType } = require_data_url();
 	var { types: types$1 } = __require("node:util");
-	var { StringDecoder } = __require("string_decoder");
+	var { StringDecoder: StringDecoder$1 } = __require("string_decoder");
 	var { btoa: btoa$1 } = __require("node:buffer");
 	/** @type {PropertyDescriptor} */
 	var staticPropertyDescriptors = {
@@ -12192,7 +12193,7 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				const parsed = parseMIMEType(mimeType || "application/octet-stream");
 				if (parsed !== "failure") dataURL += serializeAMimeType(parsed);
 				dataURL += ";base64,";
-				const decoder = new StringDecoder("latin1");
+				const decoder = new StringDecoder$1("latin1");
 				for (const chunk of bytes) dataURL += btoa$1(decoder.write(chunk));
 				dataURL += btoa$1(decoder.end());
 				return dataURL;
@@ -12210,7 +12211,7 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			case "ArrayBuffer": return combineByteSequences(bytes).buffer;
 			case "BinaryString": {
 				let binaryString = "";
-				const decoder = new StringDecoder("latin1");
+				const decoder = new StringDecoder$1("latin1");
 				for (const chunk of bytes) binaryString += decoder.write(chunk);
 				binaryString += decoder.end();
 				return binaryString;
@@ -16628,6 +16629,47 @@ function exec(commandLine, args, options) {
 		return new ToolRunner(toolPath, args, options).exec();
 	});
 }
+/**
+* Exec a command and get the output.
+* Output will be streamed to the live console.
+* Returns promise with the exit code and collected stdout and stderr
+*
+* @param     commandLine           command to execute (can include additional args). Must be correctly escaped.
+* @param     args                  optional arguments for tool. Escaping is handled by the lib.
+* @param     options               optional exec options.  See ExecOptions
+* @returns   Promise<ExecOutput>   exit code, stdout, and stderr
+*/
+function getExecOutput(commandLine, args, options) {
+	return __awaiter$2(this, void 0, void 0, function* () {
+		var _a, _b;
+		let stdout = "";
+		let stderr = "";
+		const stdoutDecoder = new StringDecoder("utf8");
+		const stderrDecoder = new StringDecoder("utf8");
+		const originalStdoutListener = (_a = options === null || options === void 0 ? void 0 : options.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
+		const originalStdErrListener = (_b = options === null || options === void 0 ? void 0 : options.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
+		const stdErrListener = (data) => {
+			stderr += stderrDecoder.write(data);
+			if (originalStdErrListener) originalStdErrListener(data);
+		};
+		const stdOutListener = (data) => {
+			stdout += stdoutDecoder.write(data);
+			if (originalStdoutListener) originalStdoutListener(data);
+		};
+		const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), {
+			stdout: stdOutListener,
+			stderr: stdErrListener
+		});
+		const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
+		stdout += stdoutDecoder.end();
+		stderr += stderrDecoder.end();
+		return {
+			exitCode,
+			stdout,
+			stderr
+		};
+	});
+}
 os.platform();
 os.arch();
 /**
@@ -16644,6 +16686,38 @@ var ExitCode;
 	*/
 	ExitCode[ExitCode["Failure"] = 1] = "Failure";
 })(ExitCode || (ExitCode = {}));
+/**
+* Registers a secret which will get masked from logs
+*
+* @param secret - Value of the secret to be masked
+* @remarks
+* This function instructs the Actions runner to mask the specified value in any
+* logs produced during the workflow run. Once registered, the secret value will
+* be replaced with asterisks (***) whenever it appears in console output, logs,
+* or error messages.
+*
+* This is useful for protecting sensitive information such as:
+* - API keys
+* - Access tokens
+* - Authentication credentials
+* - URL parameters containing signatures (SAS tokens)
+*
+* Note that masking only affects future logs; any previous appearances of the
+* secret in logs before calling this function will remain unmasked.
+*
+* @example
+* ```typescript
+* // Register an API token as a secret
+* const apiToken = "abc123xyz456";
+* setSecret(apiToken);
+*
+* // Now any logs containing this value will show *** instead
+* console.log(`Using token: ${apiToken}`); // Outputs: "Using token: ***"
+* ```
+*/
+function setSecret(secret) {
+	issueCommand("add-mask", {}, secret);
+}
 /**
 * Gets the value of an input.
 * Unless trimWhitespace is set to false in InputOptions, the value is also trimmed.
@@ -18534,7 +18608,7 @@ var pairsTag = defineSequenceTag("tag:yaml.org,2002:pairs", {
 		return "";
 	}
 });
-function isPlainObject(data) {
+function isPlainObject$1(data) {
 	if (data === null || typeof data !== "object" || Array.isArray(data)) return false;
 	const prototype = Object.getPrototypeOf(data);
 	return prototype === null || prototype === Object.prototype;
@@ -18546,7 +18620,7 @@ function pick(object, keys) {
 }
 var mapTag = defineMappingTag("tag:yaml.org,2002:map", {
 	create: () => ({}),
-	identify: isPlainObject,
+	identify: isPlainObject$1,
 	represent: (o) => {
 		const map = /* @__PURE__ */ new Map();
 		for (const key of Object.keys(o)) map.set(key, o[key]);
@@ -18716,7 +18790,7 @@ defineMappingTag("tag:yaml.org,2002:map", {
 	has: (container, key) => container.has(key),
 	keys: (container) => container.keys(),
 	get: (container, key) => container.get(key),
-	identify: (data) => data instanceof Map || isPlainObject(data),
+	identify: (data) => data instanceof Map || isPlainObject$1(data),
 	represent: (data) => {
 		if (data instanceof Map) return data;
 		const map = /* @__PURE__ */ new Map();
@@ -18739,7 +18813,7 @@ function normalizeKey(key) {
 }
 defineMappingTag("tag:yaml.org,2002:map", {
 	create: () => ({}),
-	identify: isPlainObject,
+	identify: isPlainObject$1,
 	represent: (o) => {
 		const map = /* @__PURE__ */ new Map();
 		for (const key of Object.keys(o)) map.set(key, o[key]);
@@ -27288,6 +27362,220 @@ var getPackageJsonTemplateVariables = (packageJson) => {
 	};
 };
 //#endregion
+//#region src/validation.ts
+var MAX_PACKAGE_NAME_LENGTH = 214;
+var MAX_PACKAGE_VERSION_LENGTH = 256;
+var PACKAGE_NAME_REGEX = /^(?:@[A-Za-z0-9][A-Za-z0-9._-]*\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/;
+var SEMVER_VERSION_REGEX = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+var hasControlOrWhitespace = (value) => {
+	for (let index = 0; index < value.length; index += 1) {
+		const code = value.charCodeAt(index);
+		if (code <= 32 || code >= 127 && code <= 159 || code === 8232 || code === 8233 || /\s/.test(value.charAt(index))) return true;
+	}
+	return false;
+};
+var sanitizeForLog = (value) => {
+	let result = "";
+	for (let index = 0; index < value.length; index += 1) {
+		const code = value.charCodeAt(index);
+		if (code === 13) result += String.raw`\r`;
+		else if (code === 10) result += String.raw`\n`;
+		else if (code <= 31 || code >= 127 && code <= 159 || code === 8232 || code === 8233) result += `\\u{${code.toString(16)}}`;
+		else result += value.charAt(index);
+	}
+	return result;
+};
+var isValidPackageName = (name) => {
+	return name.length > 0 && name.length <= MAX_PACKAGE_NAME_LENGTH && !name.includes("..") && PACKAGE_NAME_REGEX.test(name);
+};
+var isValidPackageVersion = (version) => {
+	return version.length > 0 && version.length <= MAX_PACKAGE_VERSION_LENGTH && SEMVER_VERSION_REGEX.test(version);
+};
+var decodePercentEncoded = (value) => {
+	try {
+		return decodeURIComponent(value);
+	} catch {
+		return;
+	}
+};
+var addNonTrivialSecret = (secrets, value) => {
+	if (value.length >= 2) secrets.add(value);
+};
+var addPercentCaseVariants = (secrets, value) => {
+	addNonTrivialSecret(secrets, value);
+	addNonTrivialSecret(secrets, value.replaceAll(/%[0-9A-F]{2}/g, (hex) => hex.toLowerCase()));
+	addNonTrivialSecret(secrets, value.replaceAll(/%[0-9a-f]{2}/g, (hex) => hex.toUpperCase()));
+};
+var extractAuthorityParts = (raw) => {
+	const afterScheme = raw.slice(raw.indexOf("://") + 3);
+	const pathStart = afterScheme.indexOf("/");
+	const authority = pathStart === -1 ? afterScheme : afterScheme.slice(0, pathStart);
+	const atIndex = authority.lastIndexOf("@");
+	const userinfo = authority.slice(0, atIndex);
+	const hostPort = authority.slice(atIndex + 1);
+	if (hostPort.startsWith("[")) return {
+		userinfo,
+		hostname: hostPort.slice(0, hostPort.indexOf("]") + 1)
+	};
+	const colonIndex = hostPort.indexOf(":");
+	return {
+		userinfo,
+		hostname: colonIndex === -1 ? hostPort : hostPort.slice(0, colonIndex)
+	};
+};
+var escapeRegExp = (value) => {
+	return value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+};
+var validateRegistry = (registry) => {
+	if (!registry) return {
+		raw: "",
+		display: "",
+		secrets: []
+	};
+	if (hasControlOrWhitespace(registry)) throw new Error("registry input must not contain whitespace or control characters");
+	let parsed;
+	try {
+		parsed = new URL(registry);
+	} catch {
+		throw new Error("registry input must be a valid http or https URL");
+	}
+	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error("registry input must use http or https protocol");
+	if (!/^https?:\/\/[^/]/i.test(registry) || registry.includes("\\")) throw new Error("registry input must be a valid http or https URL");
+	if (registry.includes("?") || registry.includes("#")) throw new Error("registry input must not contain query parameters or fragments");
+	const secretSet = /* @__PURE__ */ new Set();
+	let display = registry;
+	if (parsed.username || parsed.password) {
+		secretSet.add(registry);
+		secretSet.add(parsed.href);
+		if (parsed.pathname === "/") secretSet.add(parsed.href.slice(0, -1));
+		const { userinfo: rawUserinfo } = extractAuthorityParts(registry);
+		addPercentCaseVariants(secretSet, rawUserinfo);
+		if (parsed.username && parsed.password) addPercentCaseVariants(secretSet, `${parsed.username}:${parsed.password}`);
+		for (const credential of [parsed.password, parsed.username]) if (credential) {
+			addPercentCaseVariants(secretSet, credential);
+			const decoded = decodePercentEncoded(credential);
+			if (decoded !== void 0) {
+				addNonTrivialSecret(secretSet, decoded);
+				addPercentCaseVariants(secretSet, encodeURIComponent(decoded));
+			}
+		}
+		const sanitized = new URL(parsed.href);
+		sanitized.username = "";
+		sanitized.password = "";
+		display = sanitized.href;
+	}
+	const secrets = [...secretSet].sort((a, b) => b.length - a.length);
+	return {
+		raw: registry,
+		display,
+		secrets
+	};
+};
+var redactRegistryCredentials = (text, validatedRegistry) => {
+	if (validatedRegistry.secrets.length === 0) return text;
+	const parsed = new URL(validatedRegistry.raw);
+	const { hostname: rawHostname } = extractAuthorityParts(validatedRegistry.raw);
+	const hostnames = /* @__PURE__ */ new Set([parsed.hostname, rawHostname]);
+	let result = text;
+	for (const hostname of hostnames) {
+		const pattern = new RegExp(`(https?:\\/\\/)[^/\\s@]+@(?=${escapeRegExp(hostname)}(?::\\d+)?(?![A-Za-z0-9._-]))`, "gi");
+		result = result.replace(pattern, "$1");
+	}
+	for (const secret of validatedRegistry.secrets) result = result.replaceAll(secret, "***");
+	return result;
+};
+//#endregion
+//#region src/registry.ts
+var NPM_E404_CODE_LINE = /^npm (?:ERR!|error) code E404\r?$/m;
+var NPM_OTHER_CODE_LINE = /^npm (?:ERR!|error) code (?!E404\r?$)\S+/m;
+var NPM_ERROR_PREFIX_LINE = /^npm (?:ERR!|error)\b/;
+var isPlainObject = (value) => {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+};
+var isNonEmptyPackageObject = (value) => {
+	return isPlainObject(value) && !("error" in value) && Object.keys(value).length > 0;
+};
+var extractParsedNpmError = (parsed) => {
+	if (!isPlainObject(parsed) || !("error" in parsed)) return;
+	const errorValue = parsed["error"];
+	if (typeof errorValue === "string") return {
+		code: void 0,
+		summary: errorValue
+	};
+	if (isPlainObject(errorValue)) return {
+		code: typeof errorValue["code"] === "string" ? errorValue["code"] : void 0,
+		summary: typeof errorValue["summary"] === "string" ? errorValue["summary"] : void 0
+	};
+	return {
+		code: void 0,
+		summary: void 0
+	};
+};
+var parseNpmJsonError = (stdout) => {
+	const trimmed = stdout.trim();
+	if (!trimmed.startsWith("{")) return;
+	try {
+		return extractParsedNpmError(JSON.parse(trimmed));
+	} catch {
+		return;
+	}
+};
+var extractFallbackDetailLine = (stderr, stdout) => {
+	const stderrLines = stderr.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+	const npmErrorLine = stderrLines.find((line) => NPM_ERROR_PREFIX_LINE.test(line));
+	if (npmErrorLine) return npmErrorLine;
+	return [...stderrLines, ...stdout.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)].find((line) => line !== "{" && line !== "}" && line !== "[" && line !== "]");
+};
+var formatFailureDetail = (exitCode, parsedError, output, validatedRegistry) => {
+	if (parsedError?.code || parsedError?.summary) return `exit code ${exitCode} (${sanitizeForLog(redactRegistryCredentials([parsedError.code, parsedError.summary].filter(Boolean).join(": "), validatedRegistry))})`;
+	const fallbackLine = extractFallbackDetailLine(output.stderr, output.stdout);
+	if (fallbackLine) return `exit code ${exitCode} (${sanitizeForLog(redactRegistryCredentials(fallbackLine, validatedRegistry))})`;
+	return `exit code ${exitCode}`;
+};
+var interpretNpmViewOutput = (output, validatedRegistry) => {
+	if (output.exitCode === 0) {
+		const trimmed = output.stdout.trim();
+		if (trimmed.length === 0) return { isPublished: false };
+		let parsed;
+		try {
+			parsed = JSON.parse(trimmed);
+		} catch {
+			return { errorDetail: "exit code 0 (invalid JSON output from npm view)" };
+		}
+		const parsedError = extractParsedNpmError(parsed);
+		if (parsedError) return { errorDetail: formatFailureDetail(0, parsedError, output, validatedRegistry) };
+		if (!(isNonEmptyPackageObject(parsed) || Array.isArray(parsed) && parsed.length > 0 && parsed.every((entry) => isNonEmptyPackageObject(entry)))) return { errorDetail: "exit code 0 (unexpected JSON output from npm view)" };
+		return { isPublished: true };
+	}
+	const parsedError = parseNpmJsonError(output.stdout);
+	if (parsedError === void 0 ? NPM_E404_CODE_LINE.test(output.stderr) && !NPM_OTHER_CODE_LINE.test(output.stderr) : parsedError.code === "E404") return { isPublished: false };
+	return { errorDetail: formatFailureDetail(output.exitCode, parsedError, output, validatedRegistry) };
+};
+var formatRejectionReason = (reason) => {
+	return reason instanceof Error ? reason.message : String(reason);
+};
+var mapSettledWithConcurrency = async (items, concurrency, mapper) => {
+	if (!Number.isInteger(concurrency) || concurrency < 1) throw new RangeError("concurrency must be a positive integer");
+	const results = Array.from({ length: items.length });
+	const iterator = items.entries();
+	const worker = async () => {
+		for (const [index, item] of iterator) try {
+			results[index] = {
+				status: "fulfilled",
+				value: await mapper(item)
+			};
+		} catch (reason) {
+			results[index] = {
+				status: "rejected",
+				reason
+			};
+		}
+	};
+	const workerCount = Math.min(concurrency, items.length);
+	await Promise.all(Array.from({ length: workerCount }, () => worker()));
+	return results;
+};
+//#endregion
 //#region src/index.ts
 var PackageCheckError = class extends Error {
 	workspacePackage;
@@ -27296,38 +27584,101 @@ var PackageCheckError = class extends Error {
 		this.workspacePackage = reason.workspacePackage;
 	}
 };
-var getPackageMetadata = async (workspacePackage, registry) => {
-	let registryArgument = "";
-	if (registry) registryArgument = ` --registry ${registry}`;
-	const packageName = workspacePackage.packageJson.name;
-	const packageVersion = workspacePackage.packageJson.version;
-	if (!packageName && !packageVersion) throw new PackageCheckError({
+var isNamedWorkspacePackage = (pkg) => {
+	const name = pkg.packageJson.name;
+	return typeof name === "string" && name.length > 0;
+};
+var logGroupLines = (title, lines) => {
+	startGroup(title);
+	try {
+		for (const line of lines) info(line);
+	} finally {
+		endGroup();
+	}
+};
+var checkPackageMetadata = async (workspacePackage, validatedRegistry) => {
+	const rawName = workspacePackage.packageJson.name;
+	const rawVersion = workspacePackage.packageJson.version;
+	const safePackagePath = sanitizeForLog(workspacePackage.packagePath);
+	const hasMissingName = rawName === void 0 || rawName === "";
+	const hasMissingVersion = rawVersion === void 0 || rawVersion === "";
+	if (hasMissingName && hasMissingVersion) throw new PackageCheckError({
 		workspacePackage,
-		message: `both name and version fields are empty in package.json at ${workspacePackage.packagePath}`
+		message: `both name and version fields are empty in package.json at ${safePackagePath}`
 	});
-	else if (!packageName) throw new PackageCheckError({
+	if (hasMissingName) throw new PackageCheckError({
 		workspacePackage,
-		message: `name field is empty in package.json at ${workspacePackage.packagePath}`
+		message: `name field is empty in package.json at ${safePackagePath}`
 	});
-	else if (!packageVersion) throw new PackageCheckError({
+	if (typeof rawName !== "string") throw new PackageCheckError({
 		workspacePackage,
-		message: `version field is empty in package.json at ${workspacePackage.packagePath}`
+		message: `name field must be a string in package.json at ${safePackagePath}`
+	});
+	if (hasMissingVersion) throw new PackageCheckError({
+		workspacePackage,
+		message: `version field is empty in package.json at ${safePackagePath}`
+	});
+	if (typeof rawVersion !== "string") throw new PackageCheckError({
+		workspacePackage,
+		message: `version field must be a string in package.json at ${safePackagePath}`
+	});
+	const packageName = rawName;
+	const packageVersion = rawVersion;
+	if (!isValidPackageName(packageName)) throw new PackageCheckError({
+		workspacePackage,
+		message: `invalid package name in package.json at ${safePackagePath}`
+	});
+	if (!isValidPackageVersion(packageVersion)) throw new PackageCheckError({
+		workspacePackage,
+		message: `invalid package version in package.json at ${safePackagePath}`
 	});
 	const variables = getPackageJsonTemplateVariables(workspacePackage.packageJson);
-	let code;
+	const args = [
+		"view",
+		...validatedRegistry.raw ? ["--registry", validatedRegistry.raw] : [],
+		"--json",
+		"--",
+		`${packageName}@${packageVersion}`
+	];
+	let output;
 	try {
-		code = await exec(`npm view ${packageName}@${packageVersion}${registryArgument}`);
-	} catch {
-		code = 1;
+		output = await getExecOutput("npm", args, {
+			ignoreReturnCode: true,
+			silent: true
+		});
+	} catch (error_) {
+		const safeReason = sanitizeForLog(redactRegistryCredentials(formatRejectionReason(error_), validatedRegistry));
+		throw new PackageCheckError({
+			workspacePackage,
+			message: `failed to run npm view for ${sanitizeForLog(packageName)}@${sanitizeForLog(packageVersion)}: ${safeReason}`
+		});
 	}
+	const interpreted = interpretNpmViewOutput(output, validatedRegistry);
+	if ("errorDetail" in interpreted) throw new PackageCheckError({
+		workspacePackage,
+		message: `npm view failed for ${sanitizeForLog(packageName)}@${sanitizeForLog(packageVersion)}: ${interpreted.errorDetail}`
+	});
 	return {
 		packageName,
 		packageVersion,
 		packageNameOnlyOrg: variables.packageOrg,
 		packageNameWithoutOrg: variables.packageNameWithoutOrg,
 		packagePathFromRootPackage: workspacePackage.packagePathFromRootPackage,
-		isPublished: code === 0
+		isPublished: interpreted.isPublished
 	};
+};
+var getPackageMetadata = async (workspacePackage, registry) => {
+	let validatedRegistry;
+	try {
+		validatedRegistry = validateRegistry(registry);
+	} catch (error_) {
+		throw new PackageCheckError({
+			workspacePackage,
+			message: formatRejectionReason(error_)
+		});
+	}
+	for (const secret of validatedRegistry.secrets) setSecret(secret);
+	return checkPackageMetadata(workspacePackage, validatedRegistry);
 };
 var changeShallowCasingFromCamelToSnake = (o) => {
 	return Object.fromEntries(Object.entries(o).map(([key, value]) => [key.replaceAll(/[A-Z]/g, (c) => {
@@ -27336,48 +27687,59 @@ var changeShallowCasingFromCamelToSnake = (o) => {
 };
 (async () => {
 	const registryOption = getInput("registry");
-	info("start package collection with the following options:");
-	info(`- registry: ${registryOption}`);
+	let validatedRegistry;
 	try {
-		let workspacePackages = await collectWorkspacePackages({
+		validatedRegistry = validateRegistry(registryOption);
+		for (const secret of validatedRegistry.secrets) setSecret(secret);
+		info("start package collection with the following options:");
+		info(`- registry: ${validatedRegistry.display}`);
+		const workspacePackages = (await collectWorkspacePackages({
 			skipWorkspaceRoot: true,
 			packageJsonMatcher: { private: false }
-		});
-		workspacePackages = workspacePackages.filter((pkg) => !!pkg.packageJson.name);
+		})).filter((pkg) => isNamedWorkspacePackage(pkg));
+		const activeRegistry = validatedRegistry;
+		let packagePublishInformation;
 		startGroup("npm output:");
-		const packagePublishInformation = await Promise.allSettled(workspacePackages.map((workspacePackage) => getPackageMetadata(workspacePackage, registryOption)));
-		endGroup();
+		try {
+			packagePublishInformation = await mapSettledWithConcurrency(workspacePackages, 4, (workspacePackage) => checkPackageMetadata(workspacePackage, activeRegistry));
+			for (const [index, workspacePackage] of workspacePackages.entries()) {
+				const result = packagePublishInformation[index];
+				if (result?.status === "fulfilled") info(`- ${sanitizeForLog(result.value.packageName)}@${sanitizeForLog(result.value.packageVersion)}: ${result.value.isPublished ? "published" : "not published"}`);
+				else {
+					const rawVersion = workspacePackage.packageJson.version;
+					const safeVersion = typeof rawVersion === "string" ? sanitizeForLog(rawVersion) : "";
+					info(`- ${`${sanitizeForLog(workspacePackage.packageJson.name)}@${safeVersion}`}: check failed`);
+				}
+			}
+		} finally {
+			endGroup();
+		}
 		const rejectedChecks = packagePublishInformation.filter((result) => result.status === "rejected");
 		if (rejectedChecks.length > 0) {
-			info("failed to view the following package versions in the npm registry");
-			for (const rejection of rejectedChecks) error(rejection.reason.message);
+			info("failed to check the following packages:");
+			for (const rejection of rejectedChecks) error(sanitizeForLog(redactRegistryCredentials(formatRejectionReason(rejection.reason), activeRegistry)));
 		}
 		const fulfilledChecks = packagePublishInformation.filter((result) => result.status === "fulfilled");
 		const alreadyPublishedPackages = fulfilledChecks.filter((result) => result.value.isPublished).map((result) => result.value);
 		const nonPublishedPackages = fulfilledChecks.filter((result) => !result.value.isPublished).map((result) => result.value);
+		const validNamedPackages = workspacePackages.filter((workspacePackage) => isValidPackageName(workspacePackage.packageJson.name));
 		if (workspacePackages.length > 0) {
-			startGroup("public_packages found:");
-			for (const publicWorkspacePackage of workspacePackages) info(publicWorkspacePackage.packageJson.name);
-			endGroup();
+			if (validNamedPackages.length > 0) logGroupLines("public_packages found:", validNamedPackages.map((publicWorkspacePackage) => `- ${sanitizeForLog(publicWorkspacePackage.packageJson.name)}`));
 			if (fulfilledChecks.length > 0) setOutput("public_packages", fulfilledChecks.map((result) => changeShallowCasingFromCamelToSnake(result.value)));
-			setOutput("public_package_names", workspacePackages.map((workspacePackage) => workspacePackage.packageJson.name));
+			if (validNamedPackages.length > 0) setOutput("public_package_names", validNamedPackages.map((workspacePackage) => workspacePackage.packageJson.name));
 			if (alreadyPublishedPackages.length > 0) {
-				startGroup("already_published_packages found:");
-				for (const result of alreadyPublishedPackages) info(`${result.packageName}@${result.packageVersion}`);
-				endGroup();
+				logGroupLines("already_published_packages found:", alreadyPublishedPackages.map((result) => `- ${sanitizeForLog(result.packageName)}@${sanitizeForLog(result.packageVersion)}`));
 				setOutput("already_published_packages", alreadyPublishedPackages.map((result) => changeShallowCasingFromCamelToSnake(result)));
 				setOutput("already_published_package_names", alreadyPublishedPackages.map((pkg) => pkg.packageName));
 			} else info("no already_published_packages were found!");
 			if (nonPublishedPackages.length > 0) {
-				startGroup("non_published_packages found:");
-				for (const result of nonPublishedPackages) info(`${result.packageName}@${result.packageVersion}`);
-				endGroup();
+				logGroupLines("non_published_packages found:", nonPublishedPackages.map((result) => `- ${sanitizeForLog(result.packageName)}@${sanitizeForLog(result.packageVersion)}`));
 				setOutput("non_published_packages", nonPublishedPackages.map((result) => changeShallowCasingFromCamelToSnake(result)));
 				setOutput("non_published_package_names", nonPublishedPackages.map((pkg) => pkg.packageName));
 			} else info("no non_published_packages were found!");
 		} else info("no packages found within this repository!");
 	} catch (error_) {
-		if (error_ instanceof Error) setFailed("error happened while interpreting the workspace: " + error_.message);
+		if (error_ instanceof Error) setFailed("error happened while interpreting the workspace: " + sanitizeForLog(validatedRegistry ? redactRegistryCredentials(error_.message, validatedRegistry) : error_.message));
 		else setFailed("unknown error happened while interpreting the workspace!");
 	}
 })();
