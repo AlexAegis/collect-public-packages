@@ -4,6 +4,14 @@
 	"tasks": {
 		"build-lib_": {
 			"outputs": ["dist", "../../public/index.js"]
+		},
+		"test_": {
+			"inputs": [
+				"!vite*.config.*.*",
+				"*.*",
+				"{src,static,public}/**/*",
+				"../../public/index.js"
+			]
 		}
 	}
 }
