@@ -121,11 +121,9 @@ export const interpretNpmViewOutput = (
 				parsed.length > 0 &&
 				parsed.every((entry) => isNonEmptyPackageObject(entry)));
 
-		if (!isValidResult) {
-			return { errorDetail: 'exit code 0 (unexpected JSON output from npm view)' };
-		}
-
-		return { isPublished: true };
+		return isValidResult
+			? { isPublished: true }
+			: { errorDetail: 'exit code 0 (unexpected JSON output from npm view)' };
 	}
 
 	const parsedError = parseNpmJsonError(output.stdout);
@@ -152,7 +150,7 @@ export const mapSettledWithConcurrency = async <T, R>(
 	concurrency: number,
 	mapper: (item: T) => Promise<R>,
 ): Promise<PromiseSettledResult<R>[]> => {
-	if (!Number.isInteger(concurrency) || concurrency < 1) {
+	if (!Number.isSafeInteger(concurrency) || concurrency < 1) {
 		throw new RangeError('concurrency must be a positive integer');
 	}
 
@@ -164,8 +162,8 @@ export const mapSettledWithConcurrency = async <T, R>(
 			try {
 				const value = await mapper(item);
 				results[index] = { status: 'fulfilled', value };
-			} catch (reason) {
-				results[index] = { status: 'rejected', reason };
+			} catch (error) {
+				results[index] = { status: 'rejected', reason: error };
 			}
 		}
 	};

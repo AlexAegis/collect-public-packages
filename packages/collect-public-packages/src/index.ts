@@ -115,7 +115,6 @@ const checkPackageMetadata = async (
 	}
 
 	const packageName = rawName;
-	const packageVersion = rawVersion;
 
 	if (!isValidPackageName(packageName)) {
 		throw new PackageCheckError({
@@ -123,6 +122,9 @@ const checkPackageMetadata = async (
 			message: `invalid package name in package.json at ${safePackagePath}`,
 		});
 	}
+
+	const packageVersion = rawVersion;
+
 	if (!isValidPackageVersion(packageVersion)) {
 		throw new PackageCheckError({
 			workspacePackage,

@@ -57,22 +57,22 @@ describe('package and registry validation', () => {
 	});
 
 	it('should detect ASCII, C1 and Unicode line-separator control chars and escape them for logs', () => {
-		const nel = String.fromCharCode(0x85);
-		const csi = String.fromCharCode(0x9b);
-		const lineSep = String.fromCharCode(0x2028);
-		const paraSep = String.fromCharCode(0x2029);
+		const nel = String.fromCodePoint(0x85);
+		const csi = String.fromCodePoint(0x9b);
+		const lineSep = String.fromCodePoint(0x20_28);
+		const paraSep = String.fromCodePoint(0x20_29);
 
 		expect(hasControlOrWhitespace('clean-value')).toBe(false);
 		expect(hasControlOrWhitespace('has space')).toBe(true);
 		expect(hasControlOrWhitespace('line\nbreak')).toBe(true);
-		expect(hasControlOrWhitespace('del\x7fchar')).toBe(true);
+		expect(hasControlOrWhitespace('del\u{7F}char')).toBe(true);
 		expect(hasControlOrWhitespace(`c1${nel}char`)).toBe(true);
 		expect(hasControlOrWhitespace(`c1${csi}char`)).toBe(true);
 		expect(hasControlOrWhitespace(`sep${lineSep}char`)).toBe(true);
 		expect(hasControlOrWhitespace(`sep${paraSep}char`)).toBe(true);
 
 		expect(sanitizeForLog('@scope/pkg')).toBe('@scope/pkg');
-		expect(sanitizeForLog(`a\r\nb\x1bc\x7fd${nel}${csi}${lineSep}${paraSep}`)).toBe(
+		expect(sanitizeForLog(`a\r\nb\u{1B}c\u{7F}d${nel}${csi}${lineSep}${paraSep}`)).toBe(
 			String.raw`a\r\nb\u{1b}c\u{7f}d\u{85}\u{9b}\u{2028}\u{2029}`,
 		);
 	});
@@ -178,8 +178,20 @@ describe('package and registry validation', () => {
 		expect(malformedPercent.secrets).toContain('bad%ZZ');
 		expect(malformedPercent.secrets).not.toContain('u');
 
+		const malformedPassword = validateRegistry(
+			'https://user-name:bad%ZZ@registry.example.test/',
+		);
+		expect(redactRegistryCredentials('auth failed for user-name', malformedPassword)).toBe(
+			'auth failed for ***',
+		);
+
 		const tokenOnly = validateRegistry('https://token-only@registry.example.test/');
 		expect(tokenOnly.secrets).toContain('token-only');
+
+		const encodedTokenOnly = validateRegistry('https://to%2fken@registry.example.test/');
+		expect(redactRegistryCredentials('auth failed for to/ken', encodedTokenOnly)).toBe(
+			'auth failed for ***',
+		);
 	});
 
 	it('should mask and redact percent-case variants, IPv6, uppercase host with port and slashless paths', () => {
@@ -197,6 +209,11 @@ describe('package and registry validation', () => {
 			),
 		).toBe('GET https://registry.example.test/npm *** *** ***');
 
+		const unencoded = validateRegistry('https://user:p+ss@registry.example.test/');
+		expect(redactRegistryCredentials('auth failed for p%2Bss', unencoded)).toBe(
+			'auth failed for ***',
+		);
+
 		const ipv6 = validateRegistry('http://user:ipv6-pass@[2001:0db8::1]:4873/npm');
 		expect(
 			redactRegistryCredentials(
@@ -212,5 +229,8 @@ describe('package and registry validation', () => {
 				upperHostPort,
 			),
 		).toBe('GET https://REGISTRY.EXAMPLE.TEST:443/pkg and https://registry.example.test/pkg');
+		expect(
+			redactRegistryCredentials('GET https://other@Registry.Example.Test/pkg', upperHostPort),
+		).toBe('GET https://Registry.Example.Test/pkg');
 	});
 });

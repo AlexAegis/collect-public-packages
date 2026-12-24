@@ -10,7 +10,7 @@ export default defineConfig({
 			entry: getLibEntryFromExports(),
 			formats: ['es'],
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			external: (source: string): boolean => {
 				return builtinModules.includes(source) || source.startsWith('node:');
 			},

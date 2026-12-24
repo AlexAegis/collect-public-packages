@@ -14,7 +14,7 @@ const createTempWorkspace = async (): Promise<string> => {
 
 const writeJson = async (filePath: string, data: Record<string, unknown>): Promise<void> => {
 	await mkdir(join(filePath, '..'), { recursive: true });
-	await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+	await writeFile(filePath, `${JSON.stringify(data, undefined, 2)}\n`, 'utf8');
 };
 
 afterEach(async () => {
@@ -126,8 +126,9 @@ describe('workspace discovery integration', () => {
 			packageJsonMatcher: { private: false },
 		});
 
-		const names = packages.map((pkg) => pkg.packageJson.name).sort();
-		expect(names).toEqual(['lib-one', 'pkg-two']);
+		const names = packages.map((pkg) => pkg.packageJson.name);
+		expect(names).toHaveLength(2);
+		expect(names).toEqual(expect.arrayContaining(['lib-one', 'pkg-two']));
 	});
 
 	it('should include the root package in a single-package repository only when private is false', async () => {

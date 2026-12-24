@@ -20,7 +20,7 @@ const createTempDir = async (): Promise<string> => {
 
 const writeJson = async (filePath: string, data: Record<string, unknown>): Promise<void> => {
 	await mkdir(dirname(filePath), { recursive: true });
-	await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+	await writeFile(filePath, `${JSON.stringify(data, undefined, 2)}\n`, 'utf8');
 };
 
 interface StubNpmResponse {
@@ -44,7 +44,7 @@ const createStubNpm = async (
 		[
 			"import { appendFileSync, readFileSync } from 'node:fs';",
 			'const args = process.argv.slice(2);',
-			`appendFileSync(${JSON.stringify(argsLogPath)}, JSON.stringify(args) + '\\n', 'utf8');`,
+			String.raw`appendFileSync(${JSON.stringify(argsLogPath)}, JSON.stringify(args) + '\n', 'utf8');`,
 			`const responses = JSON.parse(readFileSync(${JSON.stringify(responsesPath)}, 'utf8'));`,
 			'const spec = args.at(-1) ?? "";',
 			'const reply = responses[spec] ?? { exitCode: 1, stdout: JSON.stringify({ error: { code: "E404", summary: "Not Found" } }), stderr: "" };',
@@ -212,7 +212,8 @@ describe('public/index.js bundle smoke test', () => {
 		expect(outputs['non_published_packages']).toEqual([unpublished]);
 		expect(outputs['non_published_package_names']).toEqual(['unpublished-pkg']);
 
-		const recordedArgs = (await readFile(argsLogPath, 'utf8'))
+		const argsLog = await readFile(argsLogPath, 'utf8');
+		const recordedArgs = argsLog
 			.trim()
 			.split('\n')
 			.map((line) => JSON.parse(line) as string[]);

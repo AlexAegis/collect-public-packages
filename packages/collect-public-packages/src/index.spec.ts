@@ -60,8 +60,8 @@ const workspacePackage = (name?: string, version?: string): WorkspacePackage => 
 	return {
 		packageJson: {
 			private: false,
-			...(name === undefined ? {} : { name }),
-			...(version === undefined ? {} : { version }),
+			...(name !== undefined && { name }),
+			...(version !== undefined && { version }),
 		},
 		packageJsonPath: `${packagePath}/package.json`,
 		packageKind: 'regular',

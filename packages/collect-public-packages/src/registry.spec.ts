@@ -209,7 +209,7 @@ describe('registry output and concurrency helpers', () => {
 			mapSettledWithConcurrency([], 1.5, (value: number) => Promise.resolve(value)),
 		).rejects.toThrow(RangeError);
 		await expect(
-			mapSettledWithConcurrency([], Number.NaN, (value: number) => Promise.resolve(value)),
+			mapSettledWithConcurrency([], NaN, (value: number) => Promise.resolve(value)),
 		).rejects.toThrow(RangeError);
 
 		expect(
@@ -217,11 +217,11 @@ describe('registry output and concurrency helpers', () => {
 		).toEqual([]);
 
 		const settled = await mapSettledWithConcurrency([1, 2, 3], 2, (value) =>
-			value === 2 ? Promise.reject('two failed') : Promise.resolve(value * 10),
+			value === 2 ? Promise.reject(new Error('two failed')) : Promise.resolve(value * 10),
 		);
 		expect(settled).toEqual([
 			{ status: 'fulfilled', value: 10 },
-			{ status: 'rejected', reason: 'two failed' },
+			{ status: 'rejected', reason: new Error('two failed') },
 			{ status: 'fulfilled', value: 30 },
 		]);
 	});

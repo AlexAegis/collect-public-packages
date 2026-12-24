@@ -55,8 +55,8 @@ const workspacePackage = (
 	return {
 		packageJson: {
 			private: false,
-			...(name === undefined ? {} : { name: name as string }),
-			...(version === undefined ? {} : { version: version as string }),
+			...(name !== undefined && { name: name as string }),
+			...(version !== undefined && { version: version as string }),
 		},
 		packageJsonPath: `${packagePath}/package.json`,
 		packageKind: 'regular',
@@ -198,10 +198,8 @@ describe('action hardening and concurrency', () => {
 		let maxInFlight = 0;
 		let startedCount = 0;
 		const resolvers: (() => void)[] = [];
-		let notifyFourStarted: (() => void) | undefined;
-		const fourStarted = new Promise<void>((resolve) => {
-			notifyFourStarted = resolve;
-		});
+		const { promise: fourStarted, resolve: notifyFourStarted } =
+			Promise.withResolvers<undefined>();
 
 		getExecOutputMock.mockImplementation(() => {
 			inFlight += 1;
@@ -213,7 +211,7 @@ describe('action hardening and concurrency', () => {
 					resolve(PUBLISHED_OUTPUT);
 				});
 				if (startedCount === 4) {
-					notifyFourStarted?.();
+					notifyFourStarted(undefined);
 				}
 			});
 		});

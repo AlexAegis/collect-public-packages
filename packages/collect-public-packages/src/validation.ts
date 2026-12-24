@@ -12,12 +12,13 @@ const SEMVER_VERSION_REGEX =
 
 export const hasControlOrWhitespace = (value: string): boolean => {
 	for (let index = 0; index < value.length; index += 1) {
+		// eslint-disable-next-line unicorn/prefer-code-point -- the loop steps by code unit
 		const code = value.charCodeAt(index);
 		if (
+			code === 0x20_28 ||
+			code === 0x20_29 ||
 			code <= 0x20 ||
 			(code >= 0x7f && code <= 0x9f) ||
-			code === 0x2028 ||
-			code === 0x2029 ||
 			/\s/.test(value.charAt(index))
 		) {
 			return true;
@@ -29,18 +30,19 @@ export const hasControlOrWhitespace = (value: string): boolean => {
 export const sanitizeForLog = (value: string): string => {
 	let result = '';
 	for (let index = 0; index < value.length; index += 1) {
+		// eslint-disable-next-line unicorn/prefer-code-point -- the loop steps by code unit
 		const code = value.charCodeAt(index);
 		if (code === 0x0d) {
 			result += String.raw`\r`;
 		} else if (code === 0x0a) {
 			result += String.raw`\n`;
 		} else if (
+			code === 0x20_28 ||
+			code === 0x20_29 ||
 			code <= 0x1f ||
-			(code >= 0x7f && code <= 0x9f) ||
-			code === 0x2028 ||
-			code === 0x2029
+			(code >= 0x7f && code <= 0x9f)
 		) {
-			result += `\\u{${code.toString(16)}}`;
+			result += String.raw`\u{${code.toString(16)}}`;
 		} else {
 			result += value.charAt(index);
 		}
@@ -158,14 +160,18 @@ export const validateRegistry = (registry: string): ValidatedRegistry => {
 		}
 
 		for (const credential of [parsed.password, parsed.username]) {
-			if (credential) {
-				addPercentCaseVariants(secretSet, credential);
-				const decoded = decodePercentEncoded(credential);
-				if (decoded !== undefined) {
-					addNonTrivialSecret(secretSet, decoded);
-					addPercentCaseVariants(secretSet, encodeURIComponent(decoded));
-				}
+			if (!credential) {
+				continue;
 			}
+
+			addPercentCaseVariants(secretSet, credential);
+			const decoded = decodePercentEncoded(credential);
+			if (decoded === undefined) {
+				continue;
+			}
+
+			addNonTrivialSecret(secretSet, decoded);
+			addPercentCaseVariants(secretSet, encodeURIComponent(decoded));
 		}
 
 		const sanitized = new URL(parsed.href);
@@ -174,7 +180,7 @@ export const validateRegistry = (registry: string): ValidatedRegistry => {
 		display = sanitized.href;
 	}
 
-	const secrets = [...secretSet].sort((a, b) => b.length - a.length);
+	const secrets = [...secretSet].toSorted((a, b) => b.length - a.length);
 	return { raw: registry, display, secrets };
 };
 
@@ -193,7 +199,7 @@ export const redactRegistryCredentials = (
 	let result = text;
 	for (const hostname of hostnames) {
 		const pattern = new RegExp(
-			`(https?:\\/\\/)[^/\\s@]+@(?=${escapeRegExp(hostname)}(?::\\d+)?(?![A-Za-z0-9._-]))`,
+			String.raw`(https?:\/\/)[^/\s@]+@(?=${escapeRegExp(hostname)}(?::\d+)?(?![A-Za-z0-9._-]))`,
 			'gi',
 		);
 		result = result.replace(pattern, '$1');
