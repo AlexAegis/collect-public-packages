@@ -71,7 +71,7 @@ jobs:
         ${{ steps.collect_packages.outputs.non_published_package_names }}
     steps:
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: collect packages
