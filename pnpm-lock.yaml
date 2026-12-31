@@ -171,86 +171,86 @@ importers:
   .:
     devDependencies:
       '@alexaegis/autotool-plugin-commitlint':
-        specifier: ^0.18.2
-        version: 0.18.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@6.0.3)
+        specifier: ^0.18.4
+        version: 0.18.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(prettier@3.10.3)(typescript@6.0.3)
       '@alexaegis/autotool-plugin-depcheck':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-editorconfig':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-eslint':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-git':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-github':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-husky':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-ncu':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-prettier':
-        specifier: ^0.18.2
-        version: 0.18.2(svelte@5.56.1(@typescript-eslint/types@8.77.0))
+        specifier: ^0.18.4
+        version: 0.18.4(svelte@5.56.1(@typescript-eslint/types@8.77.0))
       '@alexaegis/autotool-plugin-publint':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-remark':
-        specifier: ^0.18.2
-        version: 0.18.2(supports-color@10.2.2)
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)(supports-color@10.2.2)
       '@alexaegis/autotool-plugin-standard-version':
-        specifier: ^0.18.2
-        version: 0.18.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
+        specifier: ^0.18.4
+        version: 0.18.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(prettier@3.10.3)
       '@alexaegis/autotool-plugin-stylelint':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-svelte':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-ts':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-turbo':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-typedoc':
-        specifier: ^0.18.2
-        version: 0.18.2(typescript@6.0.3)
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)(typescript@6.0.3)
       '@alexaegis/autotool-plugin-vite':
-        specifier: ^0.18.2
-        version: 0.18.2(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)
+        specifier: ^0.18.4
+        version: 0.18.4(@types/node@24.19.5)(jiti@2.6.1)(prettier@3.10.3)(yaml@2.9.0)
       '@alexaegis/autotool-plugin-vitepress':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-vitest':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-vscode':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/autotool-plugin-workspace':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4(prettier@3.10.3)
       '@alexaegis/coverage-tools':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4
       '@alexaegis/eslint-config-core':
-        specifier: ^0.18.2
-        version: 0.18.2(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)
+        specifier: ^0.18.4
+        version: 0.18.4(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)
       '@alexaegis/nuke':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4
       '@alexaegis/stylelint-config':
-        specifier: ^0.18.2
-        version: 0.18.2(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
+        specifier: ^0.18.4
+        version: 0.18.4(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
       '@alexaegis/ts':
-        specifier: ^0.18.2
-        version: 0.18.2(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)
+        specifier: ^0.18.4
+        version: 0.18.4(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)
       '@commitlint/config-conventional':
         specifier: ^20.5.3
         version: 20.5.3
@@ -267,8 +267,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       autotool:
-        specifier: ^0.8.1
-        version: 0.8.1
+        specifier: ^0.9.0
+        version: 0.9.0(prettier@3.10.3)
       commit-and-tag-version:
         specifier: ^13.6.2
         version: 13.6.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
@@ -339,21 +339,21 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       '@alexaegis/workspace-tools':
-        specifier: ^0.18.2
-        version: 0.18.2
+        specifier: ^0.18.4
+        version: 0.18.4
     devDependencies:
       '@alexaegis/eslint-config-vitest':
-        specifier: ^0.18.2
-        version: 0.18.2(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)
+        specifier: ^0.18.4
+        version: 0.18.4(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)
       '@alexaegis/ts':
-        specifier: ^0.18.2
-        version: 0.18.2(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)
+        specifier: ^0.18.4
+        version: 0.18.4(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)
       '@alexaegis/vite':
-        specifier: ^0.18.2
-        version: 0.18.2(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)
+        specifier: ^0.18.4
+        version: 0.18.4(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)
       '@alexaegis/vitest':
-        specifier: ^0.18.2
-        version: 0.18.2(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))
+        specifier: ^0.18.4
+        version: 0.18.4(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -378,182 +378,162 @@ packages:
   '@actions/io@3.0.2':
     resolution: {integrity: sha512-nRBchcMM+QK1pdjO7/idu86rbJI5YHUKCvKs0KxnSYbVe3F51UfGxuZX4Qy/fWlp6l7gWFwIkrOzN+oUK03kfw==}
 
-  '@alexaegis/autotool-plugin-commitlint@0.18.2':
-    resolution: {integrity: sha512-nazbnKzv7/VP2zvb/XwMvUi4LaG+J41fnRP7N4mTeX+tgmfqkr24hFFWYroUwCaHYTLSU5t6q2zZ4NtEWYUBMA==}
+  '@alexaegis/autotool-plugin-commitlint@0.18.4':
+    resolution: {integrity: sha512-OfndGJ3Gnl289Ux4DZPwvA6lj//c09uBmjvIrwqfOQAxqFFyGTM3O6tTRM0k/2mK9LpTlIr9cI0GcwJujE9vIw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-depcheck@0.18.2':
-    resolution: {integrity: sha512-cUW0GUQvexJo41JsdXGuTcbTwsiwsIJkkMh1X9eRP+f7oBT2gKn5YMi5mhRGADDg251rOVRW/DrKk8bZJtN7kg==}
+  '@alexaegis/autotool-plugin-depcheck@0.18.4':
+    resolution: {integrity: sha512-YKcmjTFqkUXRX6p1IkplxsOecCL7pcoZSTVMy/EyaaTMeDcuna8fAiOTsUx/H/1x16IIaetNagZLTbKpyWx4Qw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-editorconfig@0.18.2':
-    resolution: {integrity: sha512-KCusdQBz41ovtpws+8m4C+1OlMTJgG153jXfgwXe07pMDWWAnGA1P4u5/FxzIZ7Ta+HlXS4DuN0r3GTvS8tdeg==}
+  '@alexaegis/autotool-plugin-editorconfig@0.18.4':
+    resolution: {integrity: sha512-epAmXFm86Y9HbaIG1QDhEn3O4BOAM4GLnFXwxKkQsN8Ho7wAPkO1hKnwUM5bG/gkzA+11rOvTOBXD+/9tImUnw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-eslint@0.18.2':
-    resolution: {integrity: sha512-35XYlrTEAzVtMZWYWwIpZXSEuSBDYwhWzV/sdvXAsTVjhk8M+zP/ijlYLLqZFizYgFfvTbbES8cwoKhMhXm7Lw==}
+  '@alexaegis/autotool-plugin-eslint@0.18.4':
+    resolution: {integrity: sha512-5bQwgF1+XduYPvGOEHgjUy1UufVBlZvDVBCAKlFmjbtP7vTXKI1K44u52mehbtKUtPz0mNYmj7Kzos3034uA5w==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-git@0.18.2':
-    resolution: {integrity: sha512-Y+vw2dY7ezw47+tKwsP/i2k/XBTKfhNEkoKGGTAA69csj9FOLkofcFMR4LUtFRZvpgcmbdE5rSOm43FGegF6jw==}
+  '@alexaegis/autotool-plugin-git@0.18.4':
+    resolution: {integrity: sha512-fwj7AIT0GJv3OFUtOBirWBRp306M4O2jnLWtaZS4yZHLukw07I9HjU3p5s6ox4MEKhVM/xAKOI0b1zBCIaczig==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-github@0.18.2':
-    resolution: {integrity: sha512-cCAi0JcDk2Lb4m88u7Cddy639uHYgL+nJZ7q9SxVqSdt8/UN7ClYyLYJld01+GIR//IpxfCsy6walSCri5lBfg==}
+  '@alexaegis/autotool-plugin-github@0.18.4':
+    resolution: {integrity: sha512-IghF5ug5BYNwXIIrt8/WM3rndMmMfyFfj7AkPCwgAdWz1voc7Xz/B+n/AN8KjjsU0DrQ3WBWzuVLewVkHD8wPw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-husky@0.18.2':
-    resolution: {integrity: sha512-Hg1GH7z2q+L/sxNVlTtskj8brb7bypz40OJgPbwcDdGVEpaXBBvDPG3hwvnu1/tUdGxAlFmbj+AalMlPOSFipA==}
+  '@alexaegis/autotool-plugin-husky@0.18.4':
+    resolution: {integrity: sha512-0XLzhcLqVAHgwpO2Dira78jqoU2lXURuN7XoOr8Uy5ajXXi0QCThiG8I3JG0zmPD4uDXCKzk+JfjfVaBrjWJoA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-ncu@0.18.2':
-    resolution: {integrity: sha512-zHOZoQHqpe21pAoZq+SI1aHe72TTDKPV+gRV/1Rqybbmnm7I8/Hem+Rk5ISHDjFzvj7yw6I3XG9URAGalhoBvQ==}
+  '@alexaegis/autotool-plugin-ncu@0.18.4':
+    resolution: {integrity: sha512-Q3k5gArdZdeA15Z7+S5tXJ0EtZVSTWZmaHXtysNQv/DPh1/tR6arPjZwkC9Bxx8gFE2XZXxA4Bc7ScMaP1ceoA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-prettier@0.18.2':
-    resolution: {integrity: sha512-l7MDuEgVta8LKlxRFQDo1H1WTyJKp/VCZWM1D4ZzmXlhry+4ynpIFOmi1dYtjz0uCHdGNgCBPFWQuH0G3QM/OA==}
+  '@alexaegis/autotool-plugin-prettier@0.18.4':
+    resolution: {integrity: sha512-Rb/ZV3pk/1fGAiL3L9ifThHB+3DM38Mqih6a+M2thW3TFi7wgsqp1Dr9uwfL8Yvjx0RpopjlGDoAd8hbnQG9Bg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-publint@0.18.2':
-    resolution: {integrity: sha512-YhtiafRRfkmrjtQD+UTz8cbtElqp3jmtXD9EMAhvah9YwH+P+b8gTRO80oYJxV8CZaH2NHG7q0atxNPuMaRF7A==}
+  '@alexaegis/autotool-plugin-publint@0.18.4':
+    resolution: {integrity: sha512-dXHVJQ/OulEFAOO+PUmwwReDVMmIeG6Zv6XiFwHK0vaViLCq4M1WvHwNCdsG3V2BzPQ9UFS8/+pemsj1aPKU/g==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-remark@0.18.2':
-    resolution: {integrity: sha512-/0bzXEcwH3ajaD/qNmFeFH3BfSK+eiMCdUaFzOpTy1BwBqw0eL9X4x8BHfcGDSwx7x/aXWBZCaUSDt6iUr3c0g==}
+  '@alexaegis/autotool-plugin-remark@0.18.4':
+    resolution: {integrity: sha512-5VwpzJCWmvQwQTbZT+3wu3oEbat76jX3iqgsMg4yQpIm/kitS/KVUNUavSN3/ZCZLhuoDAEmZMRzEn9E23E3nw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-standard-version@0.18.2':
-    resolution: {integrity: sha512-JvmYENH62VgfHq4h0cml0P5RsszU5FTqqGUKMMw+AFabK4YiDhbQ8FDJYV6fbNB1LfDarMiDXn5ppC+cK52dsg==}
+  '@alexaegis/autotool-plugin-standard-version@0.18.4':
+    resolution: {integrity: sha512-kx1MZv+k6lJiYho/XD4mV95uYwbKFojcgqL17A0q2eEbNMHS4eGXaVAiwbaXQqWGyPQyb295hgI2YegOnLI6Zg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-stylelint@0.18.2':
-    resolution: {integrity: sha512-6yQxcHhpcUs1FkjeLuaLTa0ho3V2TcU8h2pS2M402HAUsHdNxQ0+uOeGOMQEGVWmQD8eW9CzG7f9eOD9cg4Avg==}
+  '@alexaegis/autotool-plugin-stylelint@0.18.4':
+    resolution: {integrity: sha512-iNWlzo6RuiDFzr8hxq3Q+V8tz+hROGB90tQtA1owmCrS77GZ7SBeuRSXFT6M2G6n8l5UqwEOf/NHwlLbARfd3w==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-svelte@0.18.2':
-    resolution: {integrity: sha512-feLBlYsPq2WU7dVLHzUYOb/SNV2u515hgbvti58mCfEnxCCqmhgq+4MoGm6dafMGLok47cCaTy9JVWxHcXZ9SA==}
+  '@alexaegis/autotool-plugin-svelte@0.18.4':
+    resolution: {integrity: sha512-ZpnaRi03SI2nQNgnFUGHPTTHrU6tQ8YHosYaLqqLFyzYKJzhxPlu895IfobVtW5ms2b+iJdfqOPS9evgidJ83Q==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-ts@0.18.2':
-    resolution: {integrity: sha512-LcZ7SDKeW8uyprySIYWXTqoKJQcnKDlTLLjwfULtHcQILM/XgTjRcEHhiyWNn3cNzule0x+kZsmq87LQpZecgg==}
+  '@alexaegis/autotool-plugin-ts@0.18.4':
+    resolution: {integrity: sha512-wCL63tE25qC+1kUKKTOICh70vO/yZqg9+JNdtbM2Sv+1LuNPTa5D8Ev1KxYZM6HCyvTeaqEP4cAAJVkwYOHQrw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-turbo@0.18.2':
-    resolution: {integrity: sha512-EIXVxDD2X4Y5T/yYtjFQ1DYjXLuMMAkW5EdnDDlQQ0fUNbJ+M7mdhYJmu+2tU0KcUFW8nm803I+82HizefvOcA==}
+  '@alexaegis/autotool-plugin-turbo@0.18.4':
+    resolution: {integrity: sha512-Rnau6QDLxV34w9zfq/Gr1CSEsCxvGKAbVaAfBYubJK5nUCHmK88gFOsED7GIyKS5l+WMaMrG6ZzxRlKuUO1u4A==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-typedoc@0.18.2':
-    resolution: {integrity: sha512-scdcsLc7aeK4ELSG3E6LpMGY2WLazAjLN8kIUI00mPRM3GuOYGMZTY2AYA+9kJWBT9kMqkvoOci43b7JrTvyTg==}
+  '@alexaegis/autotool-plugin-typedoc@0.18.4':
+    resolution: {integrity: sha512-nrMrcz/Wgn7GekvCa4NoCjFQmuyyAUAM8HeawEIG06iIb/SRPK6oidgpy7QJctxQ1mY8+3qniEOghrMA8gI4DA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-vite@0.18.2':
-    resolution: {integrity: sha512-SLqird8Bw9xy0Fb3XbpSLV4CRsiKXYJXpBKF/UqAjgPgk4duS9tyIRdaAjlB9J2aeYpghBjTv2DBpea/n5mqKg==}
+  '@alexaegis/autotool-plugin-vite@0.18.4':
+    resolution: {integrity: sha512-suNHvjPVx1uyQt6Xmx0zy6pa2kFbLKRN8VObyyTLSfV/+FCf2Cq0wY5Ji8qHEo8ToOMCLPq76K9c+WbLzTNtHw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-vitepress@0.18.2':
-    resolution: {integrity: sha512-YeWAGw2PtzS0G/GVryMfkYZ4bSbtEf4pxwEdc6K12X+TopF3vrQ0YaC5xS7P7RLVzOruX3XNGcGVbCr5NdLxtw==}
+  '@alexaegis/autotool-plugin-vitepress@0.18.4':
+    resolution: {integrity: sha512-BK3hIzGpEDjuqv6i1s8VRRC6iGZDf0no5J12PAQtPPrb6ny23Wgk/LtEfSzhTmILgdhc9Q0EUiYQBCnGn0rWUA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-vitest@0.18.2':
-    resolution: {integrity: sha512-oNkYQhPJhuvDMPhFEyatXt3YEXbU0JIMcgxFipKIiIwGxU7OZYZfhhFMUjIdETzwrkqbIraJ8ABQ94UAqFSVaA==}
+  '@alexaegis/autotool-plugin-vitest@0.18.4':
+    resolution: {integrity: sha512-wpKj7n0/fUwTBvSik939eSti2g5TEYYlIfggqMu0FDqZ9aODY3gdUuhR9JgVj6jlo0WC0APjxI5Lyv/hAYkeaQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-vscode@0.18.2':
-    resolution: {integrity: sha512-DLXtZAEb+4TFM0DhpwAkx9WT2pbn4j3KwWJH7KAYWGqtnypIyJl8yUEg6i6konWoFDC5XgBa2+yoFssA9q2OhA==}
+  '@alexaegis/autotool-plugin-vscode@0.18.4':
+    resolution: {integrity: sha512-yBIZSCTpHWDCnFrXXz8MxeVb+0cJ0OmLLlXiMw9yHCw++Co9vku192fdIvcmRp5LMgo8sZPCaWvKoC3cDZh9Ig==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/autotool-plugin-workspace@0.18.2':
-    resolution: {integrity: sha512-HvaiAgYkxlYUACJTTqu3jS5CTF5RXALRJgb5cBt0/BA6rQvQlpZ8Ji0GFRAtz8ewLH9rb2dzNIv8todKH9F3OQ==}
+  '@alexaegis/autotool-plugin-workspace@0.18.4':
+    resolution: {integrity: sha512-9iPAf2/f3D9dTPyUjroMSveJRoDmmqAU13idydZuBdViAR1+/HN5iwrUZnDS6pyHMgSJpu6qsOU2jUiHY6cvRw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/cli-tools@0.16.1':
-    resolution: {integrity: sha512-Pf75l6Q6nPzidrQ7cHLhEWx4cwyraYZCvrUj2/wX+JtFNNcntIa2iPLHrSde657JgFMo4hMphSqRrnrWD7+fFw==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/cli-tools@0.18.2':
-    resolution: {integrity: sha512-1+BwkHpBBCUHKIFMOLEHVIOGDHKVY156VOR7H2I/BVJtbukYMYllu5stZuvTNtOu4S98v585kWA2NAZwtC10mw==}
+  '@alexaegis/cli-tools@0.18.4':
+    resolution: {integrity: sha512-O2WqNJyKOIxP1Zk2QXaH7iAOZ6x7/uJzdJv2rpUjsNEq7IZTjBKq7fM5aZifC+Whm8QAuKSk2cBlMqAcJ/WVGg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/commitlint-config@0.18.2':
-    resolution: {integrity: sha512-gLdf1wMCgxcE6fwFF5NjR+0ksXmJQgUo+kPjamxB+xZjj2odwuwdeOTCCno3e1RPADCVgkzINXcga6PMJNp/Ow==}
+  '@alexaegis/commitlint-config@0.18.4':
+    resolution: {integrity: sha512-wGInF5nTZWqXyPEUc8gq4KOt6jyqwjb+odrssuS6z7SP8O+EoD1TJBL4Cb7qOgT5YkCF4YzAJ3NdFP2fHJS9iw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/common@0.16.1':
-    resolution: {integrity: sha512-Crq8RqEnSba0vVmQMMT1BDzOX6ASOLzG7eHC+Ns1hc8DUeOgWOtEmAGX8R/2miqCb3X0nerJ/yAq40G9F7zCKw==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/common@0.18.2':
-    resolution: {integrity: sha512-ExT5g3Z+yDwHOHZHMMWgkWPulObMVchcXyuULAs3XHyZcjRZnLcdMhsottCAzeouwR4tQaZ4YuWGbX/albYiuw==}
+  '@alexaegis/common@0.18.4':
+    resolution: {integrity: sha512-f4F4jPFMkHaB81yWurrpl8vQ6Ftg0G326aG4Rp71vQfYzQzM9q+V7dPhNubPe5IU0pdUX0YKngFnUd0MiDQPDw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/coverage-tools@0.18.2':
-    resolution: {integrity: sha512-trLCQlbbrLkInS5Rd80nAZ0Nn+vKbHFx/8mCGyPlORIKfi/zX3+cMp8gpd8oRSfYe/yGPxpM+xY+iHd8Y8MuYA==}
+  '@alexaegis/coverage-tools@0.18.4':
+    resolution: {integrity: sha512-vxj1NlFFcbmAgpipv7mWMnVsZ5JObox8YffNYZ/Jt9kCycNoYkkCxlaQsMOpX0IO6gAhB3RjOvhhIvDmM0l0Tw==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@alexaegis/eslint-config-core@0.18.2':
-    resolution: {integrity: sha512-mRQ/thAeScRtxUE7Pe0qUcuaxgZuN/vu+3eairnjF+QgV6TGsSszr1KzD4BxaaVHd+WtXOTXmHo1h2+E9lZXfg==}
+  '@alexaegis/eslint-config-core@0.18.4':
+    resolution: {integrity: sha512-jpOeOzVtbT1jOb2efJegW9imx4tQnBRe3kknx/pUeH6i4BNLmHNSnCZT7Evhhl33FKhshrm+kUQhjcJjHfkJNQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/eslint-config-vitest@0.18.2':
-    resolution: {integrity: sha512-7XRUIERBCGlHebhvlCG7dSET/98zlVq1h4m5oVSQLmdK9TVXVh4detqWFt22gsui+j+0CoPgu/PZ8XbNrkc5hA==}
+  '@alexaegis/eslint-config-vitest@0.18.4':
+    resolution: {integrity: sha512-mnsD74RXnd9GN7YfuY6zcyWWdX6/S/EmT96y+Otx+KUdoPF44k0jT5O56S7RRAnzFnjSxcfl26WUcWUdPjnaDQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/fs@0.16.1':
-    resolution: {integrity: sha512-+J6EANkahN/TLnXWu6a1BIFlDQ6Nm+y7AyQVPQPdCAFdkh+pXowITYM+hs5esBJAcfI9BjuhryPzyxKroai++A==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/fs@0.18.2':
-    resolution: {integrity: sha512-bP0VSAZa54P3cZ5LVjcEEmSkpFwO0zSTCe4SsgjpzMnT+6nZmC6px0UPMc6LdF5A8MHih8L7Lsmsy1duk4p0Ew==}
+  '@alexaegis/fs@0.18.4':
+    resolution: {integrity: sha512-nMJVwp//43P23dA9wxp45vehxuLzrf/ts2MR10jUeBNSJew/wFzbL+L4EyIlxFG0ACewlNY5ktlzGWJf4GlEKg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/lint-staged-config@0.18.2':
-    resolution: {integrity: sha512-iLTTHpvamOkFuceVFwRIkKCqGz3hJcOL6ORF6TFNdCH3ibbw/vWQetLT58Icj6QSYMZp92a+CB841TTw/soNkg==}
+  '@alexaegis/lint-staged-config@0.18.4':
+    resolution: {integrity: sha512-nz/hvuBrt4tCZuOPmqSFXLXdlDq7FtqtcVDHtQIcwiFDJST71Kj6b/brDN8mIYIiHD+GYWBgGrQ8t4VsxXvfDQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/logging@0.16.1':
-    resolution: {integrity: sha512-TdtOWwf5dvQzVm4i90bBA5adXJNfo0uGWN/r7HIeH2h7fAzQmqGvD+ofeh+8FW+FmFo08b1/ht6n+Bmo0KjAVA==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/logging@0.18.2':
-    resolution: {integrity: sha512-371JOTLgP+uZRAmRxMWZqtszifITzHDBCADVnKTEkf5aKgVdl8oWSt4YK+re1wVoZEp+NGkQ7wEvEchmZwgAzg==}
+  '@alexaegis/logging@0.18.4':
+    resolution: {integrity: sha512-D7Ybxv/J1H53+DqP5qfKDZgzE1XGL8VZL98YeOvfloBBs5naUuJvzAFpuvd4OdneZPypXaNOOhkP1nrWZ/pVcQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/match@0.16.1':
-    resolution: {integrity: sha512-AIWX/MX+3BLz7UN25Y5UjJDFp1XWkYk1l4la4JoBl/5d1j/qR2yYVDC1NnFfzbXOmn3t76Mpvlwkaeg7yXokUQ==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/match@0.18.2':
-    resolution: {integrity: sha512-YwEhC/rlO1I3x6nFV6rqcdfVDCGM/8z3dzYzYWAeXdVkBQ1mHNjwDqQRszQQzcXtada2gdRiZwC7QqUZyOB7zw==}
+  '@alexaegis/match@0.18.4':
+    resolution: {integrity: sha512-3HuwA7py738nZBVM0G14DCc5Fdai8KUVMlIrtlSCH73nSVoczID8fuARIAp6JOsUHcESfgnbcW3lypo6MuLq6Q==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/nuke@0.18.2':
-    resolution: {integrity: sha512-3v7GqhyCDu0fMoSEzTLbw2zIyEsQY7618ly2BpSiTiCdZglg3Evj5IhCU2a4w9nAqK+t2ccjDweN1allGrNVCA==}
+  '@alexaegis/nuke@0.18.4':
+    resolution: {integrity: sha512-VfYk1Hix5fzrU0jHuxSCrBexg7UNJbTptd0MYnjwHhexzTmfyyKk0hEHzSG5wVM34oLRs/vza18LBTRW9smY4A==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@alexaegis/predicate@0.18.2':
-    resolution: {integrity: sha512-SyM8STmmSzG2aY9KBY7SSKI/o4tZwbe6GGzJzbW/UHsixCNO79PNMRuv6bi/mDa8pydrwaFac+NU3LuL59CLEg==}
+  '@alexaegis/predicate@0.18.4':
+    resolution: {integrity: sha512-ZtNmja/7/euNiL1+O14gIxaEYoYSruxwbZ6Ys/pC2erVnw+DYQmCXt5alnYPKYBE9o96UR4hUWnSTPgzaImvEw==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/prettier-config@0.18.2':
-    resolution: {integrity: sha512-6XVKwx+qvHpOb6ifmP7dd4kPPIQpw4trqvvsZkekiAHRLiqQpuOSSsB3IJPtkpX6wOcKW3J/9Xh2mZ5lmMDmgw==}
+  '@alexaegis/prettier-config@0.18.4':
+    resolution: {integrity: sha512-r14mtujt3f08e5onDzg4ctGUykQqAYT7CxiwwSA3s+K0a2jEKLq+du1e94JcdRw1fz7v7yrnvKHXUZ+1PUm7Gg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/remark-preset@0.18.2':
-    resolution: {integrity: sha512-73JOoG2T/r5iz6X66Q4tTseEuzChbUmN/+ozaYz26qBMKZU2T5CleYPmvcFovNzX1zyKg5rgs7zbS+5ocuRnOA==}
+  '@alexaegis/remark-preset@0.18.4':
+    resolution: {integrity: sha512-frq0/HcZ4L+AbjzoobJDBEi8dSN16OxJ0G0DL1neS4QJ6ZtLc67pM3T9Qe5fN36p3oVIcF6cSfoYIqSZBC1vCA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/standard-version@0.18.2':
-    resolution: {integrity: sha512-ZE8ep9nR97WAlGaVoNQIJ0Ctmo0mOSbRNXHS/GdRCvQ1wcgWs3+BMMRFvdEB2oLFc0zUBnp536CkFNhQIyrfMA==}
+  '@alexaegis/standard-version@0.18.4':
+    resolution: {integrity: sha512-NNBZvsutPPbzkp8KumMBnvpPvZkDQwlfc1MOi7OgId+CWVvcHuMXhE7xlW5Pdi8AUpEzRcK1pHKblC/K8FXV1A==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/stylelint-config@0.18.2':
-    resolution: {integrity: sha512-AgIiFrnixqhdKgesxDZQigtKkTk4Mzuw76wVk3huXvAaTegxO2BEOZRefsm+aykzwxL2FoQvNGzDGpqCNPLU2A==}
+  '@alexaegis/stylelint-config@0.18.4':
+    resolution: {integrity: sha512-9zRlt8wOhvx3RpT1IstSYSCHsWtXHIlSLIvMQ7P+TAle/JfwBtbmOI8gpTLSPQ/zph8JgPZV0bz8cU3nD4rZGQ==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/ts@0.18.2':
-    resolution: {integrity: sha512-IiR97dXDJUOUF5hFAFrwP/elvI6TT042GaX42eegBv3sFio3y8nyX1Qhc7fTcmArp+ajJBJXn0HYBr70tT9Qaw==}
+  '@alexaegis/ts@0.18.4':
+    resolution: {integrity: sha512-+hGjW4ZnEm4qR9046fUSXI8B97s8p5GXOxwgf/1E5DzJSp561Tl5rg3bFMhxZ7XUtIFA+WU8ea2q2355IAry6A==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       '@types/node': ^24.19.2
@@ -568,20 +548,16 @@ packages:
       tslib:
         optional: true
 
-  '@alexaegis/vite@0.18.2':
-    resolution: {integrity: sha512-xBlsRInmEYH/Plxu11XWOH6sogl2YVFlhR13f4R+kNak2I4aXNb2WnpggcMtWoEOgFMA5xyBcaNk+02OM1Txew==}
+  '@alexaegis/vite@0.18.4':
+    resolution: {integrity: sha512-c98D9p5mjIyXdGJQ7ifunaOXp6C9mWAT3Fee/y7Rc8jjcunxJ8ejg10aB1GMwmhhvpyj0b6LGYLfsiVVUZKqRA==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/vitest@0.18.2':
-    resolution: {integrity: sha512-PiOD/zhsfO2zEVMP9lw50CQRGia0Ho3PkcK5kS7Wa3uh5lof5LRqWdBx3wKdrq1miAj0hAs47fbW+pkFPHYyrw==}
+  '@alexaegis/vitest@0.18.4':
+    resolution: {integrity: sha512-gcRM54wUnoy9zlLR22R+QV7i5zH21VqbI7z3LEQPPjdbz+RoeBb+UeR/WJ/X6ZPWDDwnDIei7zmxdrmoxqorvg==}
     engines: {node: '>=24.0.0'}
 
-  '@alexaegis/workspace-tools@0.16.1':
-    resolution: {integrity: sha512-X96SfAJQJNsgH7Ooq01HnjepOC6fCph4SDyOTGvKtiWZSHY5eFN355gl/ejaR6x/Ww4KcCWqELd2moWR2g0QeQ==}
-    engines: {node: '>=22.6.0'}
-
-  '@alexaegis/workspace-tools@0.18.2':
-    resolution: {integrity: sha512-NawSfp5xxwnnGSAskCFcprS++qUYEZuFUhEIE54LFN9MtSW9NZVKvIdq+wXystKc1Ecfh6YP3dzJBUnvGUubQQ==}
+  '@alexaegis/workspace-tools@0.18.4':
+    resolution: {integrity: sha512-A+6khMJKaDCNN7laM3FckEsCErgz0S36Rl+Lw0i2uncfZO1tq69xmiTVrS/37fKWrB0Uwpw5SWzAq10g8d+hZQ==}
     engines: {node: '>=24.0.0'}
 
   '@algolia/abtesting@1.21.1':
@@ -848,13 +824,6 @@ packages:
     resolution: {integrity: sha512-c6CpX5G1pvuOKTXiRFJ54Lzc8zQrZ3qUjp44QC5DJNt1OmA1vmfUxOMCcKdDqsvffVDG0/MHnY63J+Mn0nmdUg==}
     engines: {node: '>=20.19.0'}
 
-  '@csstools/css-calc@3.2.1':
-    resolution: {integrity: sha512-DtdHlgXh5ZkA43cwBcAm+huzgJiwx3ZTWVjBs94kwz2xKqSimDA3lBgCjphYgwgVUMWatSM0pDd8TILB1yrVVg==}
-    engines: {node: '>=20.19.0'}
-    peerDependencies:
-      '@csstools/css-parser-algorithms': ^4.0.0
-      '@csstools/css-tokenizer': ^4.0.0
-
   '@csstools/css-calc@3.4.4':
     resolution: {integrity: sha512-Jwo1Z8DUsZ8xVOLBdLMfhjJFvWD6pqaUTlBNQZ+qIB2i9g7yG8kd/UBJj2c9J9Twr+u87cjy9BjkmfvMbyOk3Q==}
     engines: {node: '>=20.19.0'}
@@ -883,14 +852,6 @@ packages:
 
   '@csstools/css-syntax-patches-for-csstree@1.1.17':
     resolution: {integrity: sha512-IPx9W33+t0Yt5TVb+Y7oICrThOIry0TY6GuXfSHOatxA0uiHqbzi98Gai905lpBAX1m/LH7iI96e9jcI7Dkvxw==}
-    peerDependencies:
-      css-tree: ^3.2.1
-    peerDependenciesMeta:
-      css-tree:
-        optional: true
-
-  '@csstools/css-syntax-patches-for-csstree@1.1.5':
-    resolution: {integrity: sha512-oNjBvzLq2GPZtJphCjLqXow/cHySHSgtxvKZb7OqSZ/xHgw6NWNhfad+6AB9cLeVm6eA9d/qMll3JdEHjy6M+A==}
     peerDependencies:
       css-tree: ^3.2.1
     peerDependenciesMeta:
@@ -1833,17 +1794,27 @@ packages:
     resolution: {integrity: sha512-Z7tMw1ytTXt5jqMcOP+OQteU1VuNK9Y02uuJtKQ1Sv69jXQKKg5cibLwGJow8yzZP+eAc18EmLGPal0bp36rvQ==}
     engines: {node: '>=8'}
 
-  autotool-plugin-default@0.8.1:
-    resolution: {integrity: sha512-mGKtRjB0oCKH8A4y7XR+HQml7Pj2xN3T1ZiDxfzbd8kmf+uL0ZrIGceYaqqksL1A/7gF7IESfCU/4+Ip4i6s+w==}
-    engines: {node: '>=22.6.0'}
+  autotool-plugin-default@0.9.0:
+    resolution: {integrity: sha512-0GRgV0uyeHXlFsNCf4sGj5TaqDO3rRIrfT2yBjoeGCK2n/j5RCcqzPt6gncP4vc/Y6O/NxzLQ5NzgE97hBI7Vg==}
+    engines: {node: '>=24.0.0'}
+    peerDependencies:
+      prettier: ^3.0.0
+    peerDependenciesMeta:
+      prettier:
+        optional: true
 
-  autotool-plugin@0.8.1:
-    resolution: {integrity: sha512-W0wYHvNJVfL/t6fOSeGNQQEFrn6RVL6UP/VnoO4FahMA4Kw9biJ2ZqN8luJfj3jBSM9U8q4caDySsZHkz+I64g==}
-    engines: {node: '>=22.6.0'}
+  autotool-plugin@0.9.0:
+    resolution: {integrity: sha512-7F+yIEvlTVHNcsy6I4YVwWFz2RMftQ0ToJOcjPz/NWphxqXQFRXUdhTb1T3wMRjz5Lx/s+WpytgUc/PxUTNhrw==}
+    engines: {node: '>=24.0.0'}
+    peerDependencies:
+      prettier: ^3.0.0
+    peerDependenciesMeta:
+      prettier:
+        optional: true
 
-  autotool@0.8.1:
-    resolution: {integrity: sha512-95rADUZVN8P/KlBwXDfsk4RJizuxd/zduoSXZlat5nujmT0oTSl3YfbKwVT3rCDO7Cwh/6yeDpgU8A3JwxkPSw==}
-    engines: {node: '>=22.6.0'}
+  autotool@0.9.0:
+    resolution: {integrity: sha512-PZsaqruJeIlDDcH0Rfa7b/l3CdSXlDVolEc0R039tC9w+E7tLvLgI6pa11qreGxDzXKCcUow+ope2wMJhoxy+g==}
+    engines: {node: '>=24.0.0'}
     hasBin: true
 
   axobject-query@4.1.0:
@@ -2104,11 +2075,6 @@ packages:
   css-tree@3.2.1:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
-
-  cssesc@3.0.0:
-    resolution: {integrity: sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==}
-    engines: {node: '>=4'}
-    hasBin: true
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
@@ -2922,10 +2888,6 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.5.1:
-    resolution: {integrity: sha512-RPimw/7aMdv2oqRrxKwvZXcPfwBrn/JZ2xYcY9Hus/6LaS3VOAKVWKWgNLCFSiOm1ESXinjsDlidVU7JlnCN2A==}
-    engines: {node: 20 || >=22}
-
   lru-cache@11.6.6:
     resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
     engines: {node: 20 || >=22}
@@ -3394,10 +3356,6 @@ packages:
     engines: {node: '>=12.0'}
     peerDependencies:
       postcss: ^8.4.29
-
-  postcss-selector-parser@7.1.4:
-    resolution: {integrity: sha512-HeP7D2wyhkR+XaK6v4W8oRF62Dsz4flyuczALJp61GckGm42u1saSSJ/0auvcBqxs3jMRFEcPK34At/0JBKdOg==}
-    engines: {node: '>=4'}
 
   postcss-selector-parser@7.2.1:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
@@ -4526,65 +4484,80 @@ snapshots:
 
   '@actions/io@3.0.2': {}
 
-  '@alexaegis/autotool-plugin-commitlint@0.18.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@6.0.3)':
+  '@alexaegis/autotool-plugin-commitlint@0.18.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(prettier@3.10.3)(typescript@6.0.3)':
     dependencies:
-      '@alexaegis/commitlint-config': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/commitlint-config': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       commitlint: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@6.0.3)
     transitivePeerDependencies:
       - conventional-commits-filter
       - conventional-commits-parser
+      - prettier
       - typescript
 
-  '@alexaegis/autotool-plugin-depcheck@0.18.2':
+  '@alexaegis/autotool-plugin-depcheck@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-editorconfig@0.18.2':
+  '@alexaegis/autotool-plugin-editorconfig@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-eslint@0.18.2':
+  '@alexaegis/autotool-plugin-eslint@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-git@0.18.2':
+  '@alexaegis/autotool-plugin-git@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-github@0.18.2':
+  '@alexaegis/autotool-plugin-github@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-husky@0.18.2':
+  '@alexaegis/autotool-plugin-husky@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/lint-staged-config': 0.18.2
-      '@alexaegis/logging': 0.18.2
+      '@alexaegis/lint-staged-config': 0.18.4
+      '@alexaegis/logging': 0.18.4
       '@commitlint/config-conventional': 19.8.1
-      autotool-plugin: 0.8.1
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       husky: 9.1.7
       lint-staged: 17.7.1
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-ncu@0.18.2':
+  '@alexaegis/autotool-plugin-ncu@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       npm-check-updates: 23.1.1
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-prettier@0.18.2(svelte@5.56.1(@typescript-eslint/types@8.77.0))':
+  '@alexaegis/autotool-plugin-prettier@0.18.4(svelte@5.56.1(@typescript-eslint/types@8.77.0))':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/prettier-config': 0.18.2(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/prettier-config': 0.18.4(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       prettier: 3.10.3
       prettier-plugin-svelte: 4.2.0(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))
       prettier-plugin-tailwindcss: 0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0)))(prettier@3.10.3)
@@ -4606,73 +4579,86 @@ snapshots:
       - prettier-plugin-sort-imports
       - svelte
 
-  '@alexaegis/autotool-plugin-publint@0.18.2':
+  '@alexaegis/autotool-plugin-publint@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-remark@0.18.2(supports-color@10.2.2)':
+  '@alexaegis/autotool-plugin-remark@0.18.4(prettier@3.10.3)(supports-color@10.2.2)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/remark-preset': 0.18.2(supports-color@10.2.2)
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/remark-preset': 0.18.4(supports-color@10.2.2)
+      autotool-plugin: 0.9.0(prettier@3.10.3)
     transitivePeerDependencies:
       - bluebird
+      - prettier
       - supports-color
 
-  '@alexaegis/autotool-plugin-standard-version@0.18.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)':
+  '@alexaegis/autotool-plugin-standard-version@0.18.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/standard-version': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/standard-version': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       commit-and-tag-version: 13.6.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
     transitivePeerDependencies:
       - conventional-commits-filter
       - conventional-commits-parser
+      - prettier
 
-  '@alexaegis/autotool-plugin-stylelint@0.18.2':
+  '@alexaegis/autotool-plugin-stylelint@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-svelte@0.18.2':
+  '@alexaegis/autotool-plugin-svelte@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/coverage-tools': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/match': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/coverage-tools': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/match': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-ts@0.18.2':
+  '@alexaegis/autotool-plugin-ts@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/match': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/match': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       typescript: 6.0.3
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-turbo@0.18.2':
+  '@alexaegis/autotool-plugin-turbo@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-typedoc@0.18.2(typescript@6.0.3)':
+  '@alexaegis/autotool-plugin-typedoc@0.18.4(prettier@3.10.3)(typescript@6.0.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       typedoc: 0.28.20(typescript@6.0.3)
     transitivePeerDependencies:
+      - prettier
       - typescript
 
-  '@alexaegis/autotool-plugin-vite@0.18.2(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)':
+  '@alexaegis/autotool-plugin-vite@0.18.4(@types/node@24.19.5)(jiti@2.6.1)(prettier@3.10.3)(yaml@2.9.0)':
     dependencies:
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/fs': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       vite: 8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)
     transitivePeerDependencies:
       - '@types/node'
@@ -4680,6 +4666,7 @@ snapshots:
       - esbuild
       - jiti
       - less
+      - prettier
       - sass
       - sass-embedded
       - stylus
@@ -4688,63 +4675,61 @@ snapshots:
       - tsx
       - yaml
 
-  '@alexaegis/autotool-plugin-vitepress@0.18.2':
+  '@alexaegis/autotool-plugin-vitepress@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-vitest@0.18.2':
+  '@alexaegis/autotool-plugin-vitest@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/coverage-tools': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/predicate': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/coverage-tools': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/predicate': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-vscode@0.18.2':
+  '@alexaegis/autotool-plugin-vscode@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/autotool-plugin-workspace@0.18.2':
+  '@alexaegis/autotool-plugin-workspace@0.18.4(prettier@3.10.3)':
     dependencies:
-      '@alexaegis/logging': 0.18.2
-      autotool-plugin: 0.8.1
+      '@alexaegis/logging': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+      semver: 7.8.6
       yaml: 2.9.1
+    transitivePeerDependencies:
+      - prettier
 
-  '@alexaegis/cli-tools@0.16.1':
+  '@alexaegis/cli-tools@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/fs': 0.16.1
-      '@alexaegis/logging': 0.16.1
-      '@alexaegis/workspace-tools': 0.16.1
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
       '@types/yargs': 17.0.35
       yargs: 18.2.1
 
-  '@alexaegis/cli-tools@0.18.2':
+  '@alexaegis/commitlint-config@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/fs': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
-      '@types/yargs': 17.0.35
-      yargs: 18.2.1
+      '@alexaegis/standard-version': 0.18.4
 
-  '@alexaegis/commitlint-config@0.18.2':
+  '@alexaegis/common@0.18.4': {}
+
+  '@alexaegis/coverage-tools@0.18.4':
     dependencies:
-      '@alexaegis/standard-version': 0.18.2
-
-  '@alexaegis/common@0.16.1': {}
-
-  '@alexaegis/common@0.18.2': {}
-
-  '@alexaegis/coverage-tools@0.18.2':
-    dependencies:
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
       globby: 16.2.4
 
-  '@alexaegis/eslint-config-core@0.18.2(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)':
+  '@alexaegis/eslint-config-core@0.18.4(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))
       '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
@@ -4763,7 +4748,7 @@ snapshots:
       - tsrs
       - turbo
 
-  '@alexaegis/eslint-config-vitest@0.18.2(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)':
+  '@alexaegis/eslint-config-vitest@0.18.4(jiti@2.6.1)(supports-color@10.2.2)(turbo@2.11.17)':
     dependencies:
       '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
@@ -4779,53 +4764,38 @@ snapshots:
       - tsrs
       - turbo
 
-  '@alexaegis/fs@0.16.1':
+  '@alexaegis/fs@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/logging': 0.16.1
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/logging': 0.18.4
       js-yaml: 5.5.0
     optionalDependencies:
       prettier: 3.10.3
 
-  '@alexaegis/fs@0.18.2':
+  '@alexaegis/lint-staged-config@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      js-yaml: 5.5.0
-    optionalDependencies:
-      prettier: 3.10.3
-
-  '@alexaegis/lint-staged-config@0.18.2':
-    dependencies:
-      '@alexaegis/fs': 0.18.2
+      '@alexaegis/fs': 0.18.4
       lint-staged: 17.6.0
       typescript: 6.0.3
 
-  '@alexaegis/logging@0.16.1':
+  '@alexaegis/logging@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.16.1
+      '@alexaegis/common': 0.18.4
       tslog: 5.5.0
 
-  '@alexaegis/logging@0.18.2':
+  '@alexaegis/match@0.18.4': {}
+
+  '@alexaegis/nuke@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.18.2
-      tslog: 5.5.0
-
-  '@alexaegis/match@0.16.1': {}
-
-  '@alexaegis/match@0.18.2': {}
-
-  '@alexaegis/nuke@0.18.2':
-    dependencies:
-      '@alexaegis/cli-tools': 0.18.2
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
+      '@alexaegis/cli-tools': 0.18.4
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
       globby: 16.2.4
 
-  '@alexaegis/predicate@0.18.2': {}
+  '@alexaegis/predicate@0.18.4': {}
 
-  '@alexaegis/prettier-config@0.18.2(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))':
+  '@alexaegis/prettier-config@0.18.4(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))':
     dependencies:
       prettier-plugin-svelte: 4.2.0(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0))
       prettier-plugin-tailwindcss: 0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.56.1(@typescript-eslint/types@8.77.0)))(prettier@3.10.3)
@@ -4848,7 +4818,7 @@ snapshots:
       - prettier-plugin-sort-imports
       - svelte
 
-  '@alexaegis/remark-preset@0.18.2(supports-color@10.2.2)':
+  '@alexaegis/remark-preset@0.18.4(supports-color@10.2.2)':
     dependencies:
       remark-gfm: 4.0.1(supports-color@10.2.2)
       remark-lint: 10.0.1(supports-color@10.2.2)
@@ -4870,14 +4840,14 @@ snapshots:
       - bluebird
       - supports-color
 
-  '@alexaegis/standard-version@0.18.2':
+  '@alexaegis/standard-version@0.18.4':
     dependencies:
-      '@alexaegis/coverage-tools': 0.18.2
-      '@alexaegis/workspace-tools': 0.18.2
+      '@alexaegis/coverage-tools': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
       glob: 13.0.6
       js-yaml: 5.5.0
 
-  '@alexaegis/stylelint-config@0.18.2(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))':
+  '@alexaegis/stylelint-config@0.18.4(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))':
     dependencies:
       postcss-html: 2.0.1(postcss@8.5.35)
       postcss-scss: 4.0.9(postcss@8.5.35)
@@ -4888,7 +4858,7 @@ snapshots:
       - postcss
       - stylelint
 
-  '@alexaegis/ts@0.18.2(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)':
+  '@alexaegis/ts@0.18.4(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(tslib@2.8.1)(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
     optionalDependencies:
@@ -4896,7 +4866,7 @@ snapshots:
       svelte: 5.56.1(@typescript-eslint/types@8.77.0)
       tslib: 2.8.1
 
-  '@alexaegis/vite@0.18.2(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)':
+  '@alexaegis/vite@0.18.4(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)':
     dependencies:
       vite: 8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0)
     transitivePeerDependencies:
@@ -4913,7 +4883,7 @@ snapshots:
       - tsx
       - yaml
 
-  '@alexaegis/vitest@0.18.2(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))':
+  '@alexaegis/vitest@0.18.4(@types/node@24.19.5)(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))':
     dependencies:
       '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))
       '@testing-library/svelte': 5.4.2(svelte@5.56.1(@typescript-eslint/types@8.77.0))(vite@8.4.5(@types/node@24.19.5)(jiti@2.6.1)(yaml@2.9.0))(vitest@5.1.2)
@@ -4937,22 +4907,13 @@ snapshots:
       - svelte
       - vite
 
-  '@alexaegis/workspace-tools@0.16.1':
+  '@alexaegis/workspace-tools@0.18.4':
     dependencies:
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/fs': 0.16.1
-      '@alexaegis/logging': 0.16.1
-      '@alexaegis/match': 0.16.1
-      '@schemastore/package': 1.0.5
-      globby: 16.2.4
-
-  '@alexaegis/workspace-tools@0.18.2':
-    dependencies:
-      '@alexaegis/common': 0.18.2
-      '@alexaegis/fs': 0.18.2
-      '@alexaegis/logging': 0.18.2
-      '@alexaegis/match': 0.18.2
-      '@alexaegis/predicate': 0.18.2
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/match': 0.18.4
+      '@alexaegis/predicate': 0.18.4
       '@schemastore/package': 1.0.5
       globby: 16.2.4
 
@@ -5305,11 +5266,6 @@ snapshots:
 
   '@csstools/color-helpers@6.1.3': {}
 
-  '@csstools/css-calc@3.2.1(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)':
-    dependencies:
-      '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.0)
-      '@csstools/css-tokenizer': 4.0.0
-
   '@csstools/css-calc@3.4.4(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)':
     dependencies:
       '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.0)
@@ -5336,10 +5292,6 @@ snapshots:
       '@csstools/css-tokenizer': 4.0.3
 
   '@csstools/css-syntax-patches-for-csstree@1.1.17(css-tree@3.2.1)':
-    optionalDependencies:
-      css-tree: 3.2.1
-
-  '@csstools/css-syntax-patches-for-csstree@1.1.5(css-tree@3.2.1)':
     optionalDependencies:
       css-tree: 3.2.1
 
@@ -5415,7 +5367,7 @@ snapshots:
   '@eslint/css-tree@4.1.5':
     dependencies:
       mdn-data: 2.38.1
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   '@eslint/js@10.0.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))':
     optionalDependencies:
@@ -5868,7 +5820,7 @@ snapshots:
       '@typescript-eslint/utils': 8.74.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.74.0
       eslint: 10.17.0(jiti@2.6.1)(supports-color@10.2.2)
-      ignore: 7.0.5
+      ignore: 7.0.18
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -5885,7 +5837,7 @@ snapshots:
       '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.77.0
       eslint: 10.17.0(jiti@2.6.1)(supports-color@10.2.2)
-      ignore: 7.0.5
+      ignore: 7.0.18
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -5996,7 +5948,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@10.2.2)
       minimatch: 11.0.22
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -6011,7 +5963,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@10.2.2)
       minimatch: 11.0.22
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -6020,7 +5972,7 @@ snapshots:
 
   '@typescript-eslint/utils@8.74.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(supports-color@10.2.2)(typescript@6.0.3)
@@ -6032,7 +5984,7 @@ snapshots:
 
   '@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.6.1)(supports-color@10.2.2))
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@10.2.2)(typescript@6.0.3)
@@ -6307,36 +6259,42 @@ snapshots:
 
   astral-regex@2.0.0: {}
 
-  autotool-plugin-default@0.8.1:
+  autotool-plugin-default@0.9.0(prettier@3.10.3):
     dependencies:
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/fs': 0.16.1
-      '@alexaegis/logging': 0.16.1
-      '@alexaegis/workspace-tools': 0.16.1
-      autotool-plugin: 0.8.1
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
       minimatch: 10.2.6
-      semver: 7.8.5
+      semver: 7.8.6
+    optionalDependencies:
+      prettier: 3.10.3
 
-  autotool-plugin@0.8.1:
+  autotool-plugin@0.9.0(prettier@3.10.3):
     dependencies:
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/fs': 0.16.1
-      '@alexaegis/logging': 0.16.1
-      '@alexaegis/match': 0.16.1
-      '@alexaegis/workspace-tools': 0.16.1
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/match': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+    optionalDependencies:
+      prettier: 3.10.3
 
-  autotool@0.8.1:
+  autotool@0.9.0(prettier@3.10.3):
     dependencies:
-      '@alexaegis/cli-tools': 0.16.1
-      '@alexaegis/common': 0.16.1
-      '@alexaegis/fs': 0.16.1
-      '@alexaegis/logging': 0.16.1
-      '@alexaegis/match': 0.16.1
-      '@alexaegis/workspace-tools': 0.16.1
-      autotool-plugin: 0.8.1
-      autotool-plugin-default: 0.8.1
+      '@alexaegis/cli-tools': 0.18.4
+      '@alexaegis/common': 0.18.4
+      '@alexaegis/fs': 0.18.4
+      '@alexaegis/logging': 0.18.4
+      '@alexaegis/match': 0.18.4
+      '@alexaegis/workspace-tools': 0.18.4
+      autotool-plugin: 0.9.0(prettier@3.10.3)
+      autotool-plugin-default: 0.9.0(prettier@3.10.3)
       globby: 16.2.4
       microdiff: 1.6.0
+    transitivePeerDependencies:
+      - prettier
 
   axobject-query@4.1.0: {}
 
@@ -6616,8 +6574,6 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.1
 
-  cssesc@3.0.0: {}
-
   csstype@3.2.3: {}
 
   data-urls@8.0.0:
@@ -6793,7 +6749,7 @@ snapshots:
       quote-js-string: 0.1.0
       regjsparser: 0.13.4
       reserved-identifiers: 1.2.0
-      semver: 7.8.5
+      semver: 7.8.6
       strip-indent: 4.1.1
       yaml: 2.9.1
     optionalDependencies:
@@ -7015,7 +6971,7 @@ snapshots:
 
   glob@13.0.6:
     dependencies:
-      minimatch: 10.2.5
+      minimatch: 10.2.6
       minipass: 7.1.3
       path-scurry: 2.0.2
 
@@ -7403,8 +7359,6 @@ snapshots:
   longest-streak@3.1.0: {}
 
   lru-cache@10.4.3: {}
-
-  lru-cache@11.5.1: {}
 
   lru-cache@11.6.6: {}
 
@@ -8061,7 +8015,7 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.1
+      lru-cache: 11.6.6
       minipass: 7.1.3
 
   path-type@4.0.0: {}
@@ -8100,11 +8054,6 @@ snapshots:
   postcss-scss@4.0.9(postcss@8.5.35):
     dependencies:
       postcss: 8.5.35
-
-  postcss-selector-parser@7.1.4:
-    dependencies:
-      cssesc: 3.0.0
-      util-deprecate: 1.0.2
 
   postcss-selector-parser@7.2.1:
     dependencies:
@@ -9065,16 +9014,16 @@ snapshots:
 
   stylelint-scss@7.2.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3)):
     dependencies:
-      '@csstools/css-calc': 3.2.1(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)
-      '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.0)
-      '@csstools/css-syntax-patches-for-csstree': 1.1.5(css-tree@3.2.1)
-      '@csstools/css-tokenizer': 4.0.0
+      '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-syntax-patches-for-csstree': 1.1.17(css-tree@3.2.1)
+      '@csstools/css-tokenizer': 4.0.3
       css-tree: 3.2.1
       is-plain-object: 5.0.0
       known-css-properties: 0.37.0
       postcss-media-query-parser: 0.2.3
       postcss-resolve-nested-selector: 0.1.6
-      postcss-selector-parser: 7.1.4
+      postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
       stylelint: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
 
